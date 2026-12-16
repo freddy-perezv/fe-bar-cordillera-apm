@@ -1,0 +1,45 @@
+# Lakeflow Connect - CMMS database (SQL Server) -> Unity Catalog bronze, CDC via an ingestion gateway.
+# STATUS: documented, not executed (see connectors/README.md). This file is deliberately NOT in the bundle
+# `include:` glob; to activate, copy it to resources/ once the UC connection `cmms_sqlserver` exists.
+#
+# Source (customer pilot): CMMS on SQL Server 2019+, database `cmms_prod`, schema `dbo`, Change Tracking enabled on
+# work_orders / work_order_tasks / failure_codes / assets. Credentials live ONLY in the UC connection (backed by the
+# Databricks secret scope `cordillera-apm`), never in code.
+resources:
+  pipelines:
+    cmms_ingestion_gateway:
+      name: pl_apm_cmms_gateway
+      catalog: ${var.catalog}
+      gateway_definition:
+        connection_name: cmms_sqlserver
+        gateway_storage_catalog: ${var.catalog}
+        gateway_storage_schema: bronze
+        gateway_storage_name: cmms_gateway_staging
+      tags:
+        workload: ingestion
+        layer: bronze
+
+    cmms_ingestion:
+      name: pl_apm_cmms_ingestion
+      catalog: ${var.catalog}
+      ingestion_definition:
+        ingestion_gateway_id: ${resources.pipelines.cmms_ingestion_gateway.id}
+        objects:
+          - table: { source_catalog: cmms_prod, source_schema: dbo, source_table: work_orders,
+                     destination_catalog: "${var.catalog}", destination_schema: bronze,
+                     destination_table: cmms_work_orders_cdc }
+          - table: { source_catalog: cmms_prod, source_schema: dbo, source_table: work_order_tasks,
+                     destination_catalog: "${var.catalog}", destination_schema: bronze,
+                     destination_table: cmms_work_order_tasks_cdc }
+          - table: { source_catalog: cmms_prod, source_schema: dbo, source_table: failure_codes,
+                     destination_catalog: "${var.catalog}", destination_schema: bronze,
+                     destination_table: cmms_failure_codes_cdc }
+          - table: { source_catalog: cmms_prod, source_schema: dbo, source_table: assets,
+                     destination_catalog: "${var.catalog}", destination_schema: bronze,
+                     destination_table: cmms_assets_cdc }
+        table_configuration:
+          scd_type: SCD_TYPE_1        # silver keeps current WO state; audit history via Delta time travel
+      continuous: false               # Lakeflow Connect is triggered; scheduled by job_apm_end_to_end in the pilot
+      tags:
+        workload: ingestion
+        layer: bronze

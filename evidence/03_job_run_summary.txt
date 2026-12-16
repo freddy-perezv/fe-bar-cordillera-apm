@@ -1,0 +1,37 @@
+Lakeflow Job: job_apm_end_to_end  (job_id 52839479893248)
+run_id: 525500257941237
+state: TERMINATED / SUCCESS
+started: 2026-12-16 04:34:02 UTC
+duration: 16.4 min
+parameters: catalog=None, force_retrain=true, regenerate_data=None
+
+task                     result            duration  attempts  depends_on
+uc_bootstrap             SUCCESS               0.6m         1  
+generate_synthetic       SUCCESS               0.3m         1  uc_bootstrap
+run_medallion_pipeline   SUCCESS               1.9m         1  generate_synthetic
+quality_gate             SUCCESS               1.0m         1  run_medallion_pipeline
+retrain_needed           SUCCESS               0.0m         1  quality_gate   (condition outcome: SUCCESS)
+train_failure_model      SUCCESS               2.0m         1  retrain_needed[true]
+register_and_promote     SUCCESS               1.4m         1  train_failure_model
+batch_score              SUCCESS               2.4m         1  register_and_promote,retrain_needed[false]
+compute_drivers          SUCCESS               0.4m         1  batch_score
+monitor_refresh          SUCCESS               3.5m         1  compute_drivers
+rag_index_refresh        SUCCESS               0.5m         1  compute_drivers
+refresh_metric_views     SUCCESS               0.3m         1  compute_drivers
+sync_to_lakebase         SUCCESS               1.6m         1  compute_drivers
+genie_benchmark          SUCCESS               6.1m         1  refresh_metric_views
+rag_eval                 SUCCESS               1.3m         1  rag_index_refresh
+
+--- child job (monitor_refresh -> job_apm_governance) ---
+Lakeflow Job: job_apm_governance  (job_id 402500717214467)
+run_id: 659668628984240
+state: TERMINATED / SUCCESS
+started: 2026-12-16 04:44:05 UTC
+duration: 3.5 min
+parameters: catalog=fe_bar_cordillera, regenerate_data=false, force_retrain=true
+
+task                     result            duration  attempts  depends_on
+apply_governance         SUCCESS               1.6m         1  
+monitor_refresh          SUCCESS               0.9m         1  apply_governance
+lineage_export           SUCCESS               0.4m         1  monitor_refresh
+governance_cost          SUCCESS               0.5m         1  lineage_export

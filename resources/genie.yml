@@ -1,0 +1,9 @@
+resources:
+  genie_spaces:
+    cordillera_apm_genie_agent:
+      title: Cordillera APM Genie Agent
+      description: >-
+        Ask questions about haul-truck availability, downtime cost, MTBF/MTTR, PM compliance and 72-hour
+        failure risk at Cordillera Minerals (fictional, synthetic data). English or Spanish.
+      warehouse_id: ${var.warehouse_id}
+      file_path: ../src/genie/cordillera_apm_genie_agent.json

@@ -1,0 +1,14 @@
+command: ['npm', 'run', 'start']
+env:
+  - name: DATABRICKS_VS_INDEX_NAME
+    valueFrom: vector-search-index
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: DATABRICKS_GENIE_SPACE_ID
+    valueFrom: genie-space
+  - name: LAKEBASE_ENDPOINT
+    valueFrom: postgres
+  - name: DATABRICKS_SERVING_ENDPOINT_NAME
+    valueFrom: serving-endpoint
+  - name: DATABRICKS_RISK_ENDPOINT_NAME
+    valueFrom: risk-endpoint

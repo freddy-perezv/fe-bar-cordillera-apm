@@ -1,0 +1,140 @@
+# Lakeflow Jobs. job_apm_end_to_end orchestrates the full product: every stage feeds the next.
+# Governance/monitoring runs as a child job so its compute is separately attributable in
+# system.billing.usage (usage_metadata.job_id) for the "governance tax" metric.
+resources:
+  jobs:
+    job_apm_end_to_end:
+      name: job_apm_end_to_end
+      description: >-
+        Cordillera Minerals APM end-to-end: synthetic sources -> Lakeflow ingestion -> UC medallion ->
+        quality gate -> 72 h failure model (champion/challenger) -> batch scoring + SHAP drivers ->
+        Lakebase sync + metric views + monitoring + AI Search index -> RAG eval + Genie benchmark.
+      tags:
+        workload: orchestration
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"       # daily 06:00 site time once live; paused for the demo
+        timezone_id: America/Santiago
+        pause_status: PAUSED
+      max_concurrent_runs: 1
+      timeout_seconds: 10800
+      email_notifications:
+        on_failure: [ "${var.notification_email}" ]
+      parameters:
+        - { name: catalog, default: "${var.catalog}" }
+        - { name: landing_path, default: "${var.landing_path}" }
+        - { name: warehouse_id, default: "${var.warehouse_id}" }
+        - { name: force_retrain, default: "false" }
+        - { name: regenerate_data, default: "false" }
+        - { name: lakebase_project, default: "${var.lakebase_project}" }
+        - { name: lakebase_database, default: "${var.lakebase_database}" }
+        - { name: vs_endpoint, default: "${var.vs_endpoint}" }
+        - { name: serving_endpoint, default: "${var.serving_endpoint}" }
+        - { name: llm_endpoint, default: "${var.llm_endpoint}" }
+        - { name: app_name, default: "${var.app_name}" }
+        - { name: pipeline_id, default: "${resources.pipelines.pl_apm_medallion.id}" }
+        - { name: job_run_id, default: "{{job.run_id}}" }
+      tasks:
+        - task_key: uc_bootstrap
+          notebook_task: { notebook_path: ../src/jobs/00_uc_bootstrap.py }
+          max_retries: 1
+          min_retry_interval_millis: 60000
+
+        - task_key: generate_synthetic
+          depends_on: [ { task_key: uc_bootstrap } ]
+          notebook_task: { notebook_path: ../src/jobs/01_generate_synthetic.py }
+          max_retries: 1
+
+        - task_key: run_medallion_pipeline
+          depends_on: [ { task_key: generate_synthetic } ]
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.pl_apm_medallion.id}
+            full_refresh: false
+          max_retries: 1
+          min_retry_interval_millis: 120000
+
+        - task_key: quality_gate
+          depends_on: [ { task_key: run_medallion_pipeline } ]
+          notebook_task: { notebook_path: ../src/jobs/03_quality_gate.py }
+
+        - task_key: retrain_needed
+          depends_on: [ { task_key: quality_gate } ]
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.quality_gate.values.retrain}}"
+            right: "true"
+
+        - task_key: train_failure_model
+          depends_on: [ { task_key: retrain_needed, outcome: "true" } ]
+          notebook_task: { notebook_path: ../src/jobs/04_train_failure_model.py }
+          max_retries: 1
+
+        - task_key: register_and_promote
+          depends_on: [ { task_key: train_failure_model } ]
+          notebook_task: { notebook_path: ../src/jobs/05_register_and_promote.py }
+
+        - task_key: batch_score
+          depends_on: [ { task_key: register_and_promote }, { task_key: retrain_needed, outcome: "false" } ]
+          run_if: NONE_FAILED
+          notebook_task: { notebook_path: ../src/jobs/06_batch_score.py }
+          max_retries: 1
+
+        - task_key: compute_drivers
+          depends_on: [ { task_key: batch_score } ]
+          notebook_task: { notebook_path: ../src/jobs/07_compute_drivers.py }
+
+        - task_key: sync_to_lakebase
+          depends_on: [ { task_key: compute_drivers } ]
+          notebook_task: { notebook_path: ../src/jobs/08_sync_to_lakebase.py }
+          max_retries: 2
+          min_retry_interval_millis: 60000
+
+        - task_key: refresh_metric_views
+          depends_on: [ { task_key: compute_drivers } ]
+          notebook_task: { notebook_path: ../src/jobs/09_refresh_metric_views.py }
+
+        - task_key: monitor_refresh
+          depends_on: [ { task_key: compute_drivers } ]
+          run_job_task:
+            job_id: ${resources.jobs.job_apm_governance.id}
+
+        - task_key: rag_index_refresh
+          depends_on: [ { task_key: compute_drivers } ]
+          notebook_task: { notebook_path: ../src/jobs/11_rag_index_refresh.py }
+          max_retries: 1
+
+        - task_key: rag_eval
+          depends_on: [ { task_key: rag_index_refresh } ]
+          notebook_task: { notebook_path: ../src/jobs/12_rag_eval.py }
+
+        - task_key: genie_benchmark
+          depends_on: [ { task_key: refresh_metric_views } ]
+          notebook_task: { notebook_path: ../src/jobs/13_genie_benchmark.py }
+
+    job_apm_governance:
+      name: job_apm_governance
+      description: >-
+        Governance & data health for Cordillera APM: tags/comments/grants, row filters and masks,
+        Lakehouse (data quality) monitors, freshness/volume checks, PSI drift on risk scores, lineage export.
+        Runs standalone or as the monitor_refresh step of job_apm_end_to_end.
+      tags:
+        workload: governance
+      max_concurrent_runs: 1
+      email_notifications:
+        on_failure: [ "${var.notification_email}" ]
+      parameters:
+        - { name: catalog, default: "${var.catalog}" }
+        - { name: warehouse_id, default: "${var.warehouse_id}" }
+        - { name: pipeline_id, default: "${resources.pipelines.pl_apm_medallion.id}" }
+        - { name: job_run_id, default: "{{job.run_id}}" }
+      tasks:
+        - task_key: apply_governance
+          notebook_task: { notebook_path: ../src/jobs/10a_apply_governance.py }
+        - task_key: monitor_refresh
+          depends_on: [ { task_key: apply_governance } ]
+          notebook_task: { notebook_path: ../src/jobs/10b_monitor_refresh.py }
+        - task_key: lineage_export
+          depends_on: [ { task_key: monitor_refresh } ]
+          notebook_task: { notebook_path: ../src/jobs/10c_lineage_export.py }
+        - task_key: governance_cost
+          depends_on: [ { task_key: lineage_export } ]
+          notebook_task: { notebook_path: ../src/jobs/10d_governance_cost.py }

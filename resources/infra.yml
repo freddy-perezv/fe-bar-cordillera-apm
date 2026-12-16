@@ -1,0 +1,67 @@
+# Shared infrastructure: compute, registry, Lakebase, AI Search.
+resources:
+  sql_warehouses:
+    cordillera_apm_wh:
+      name: cordillera-apm-wh
+      cluster_size: 2X-Small
+      warehouse_type: PRO
+      enable_serverless_compute: true
+      auto_stop_mins: 10
+      min_num_clusters: 1
+      max_num_clusters: 1
+      tags:
+        custom_tags:
+          - key: domain
+            value: apm
+          - key: cost_center
+            value: engineering
+          - key: workload
+            value: serving_bi
+
+  registered_models:
+    truck_failure_risk:
+      catalog_name: ${var.catalog}
+      schema_name: ml
+      name: truck_failure_risk
+      comment: >-
+        Predicts probability that a haul truck suffers a major unplanned failure (hydraulic leak, cooling
+        degradation, transmission wear, brake fade) within the next 72 hours. LightGBM champion vs logistic
+        regression challenger. Trained on synthetic data only. See docs/model_card.md.
+
+  volumes:
+    ground_truth:
+      catalog_name: ${var.catalog}
+      schema_name: ml
+      name: ground_truth
+      volume_type: MANAGED
+      comment: Simulation ground truth (precursor onset per failure). Evaluation only - never a model feature.
+    knowledge_docs:
+      catalog_name: ${var.catalog}
+      schema_name: gold
+      name: knowledge_docs
+      volume_type: MANAGED
+      comment: Maintenance manuals and SOPs (synthetic) indexed by the Maintenance Copilot.
+
+  postgres_projects:
+    cordillera_ops:
+      project_id: ${var.lakebase_project}
+      display_name: Cordillera APM operational store
+      pg_version: 17
+      custom_tags:
+        - key: domain
+          value: apm
+        - key: cost_center
+          value: engineering
+
+  postgres_databases:
+    cordillera_ops_db:
+      parent: ${resources.postgres_projects.cordillera_ops.name}/branches/production
+      database_id: cordillera-ops
+      postgres_database: ${var.lakebase_database}
+      # owner = the project creator's Postgres role (auto-created with the project)
+      role: ${resources.postgres_projects.cordillera_ops.name}/branches/production/roles/${workspace.current_user.domain_friendly_name}
+
+  vector_search_endpoints:
+    cordillera_ai_search:
+      name: ${var.vs_endpoint}
+      endpoint_type: STANDARD

@@ -1,0 +1,210 @@
+id,category,answerable,question,expected_sources,cited_files,citations,not_found,retrieval_groundedness,relevance_to_query,correctness,citation_accuracy,not_found_behavior,pass,answer_excerpt,correctness_rationale
+q01,threshold,true,"What are the normal band, warning and alarm limits for engine coolant temperature?",cm-cond-006_condition_monitoring_alarm_limits.md,cm-cond-006_condition_monitoring_alarm_limits.md;cm-cool-002_engine_cooling_system_manual.md,CM-COND-006§2.1;CM-COND-006§2.2;CM-COND-006§3.3;CM-COND-006§4;CM-COOL-002§1.2;CM-COOL-002§3.1,false,1.0,1.0,1.0,0.75,1.0,true,"**Engine coolant temperature (`engine_coolant_temp_c`)**
+- **Normal:** 80–95 °C [CM-COND-006 §2.1], [CM-COOL-002 §1.2]
+- **Warning:** > 98 °C sustained for 30 min [CM-COND-006 §2.1], [CM-COOL-002 §1.2]
+- **Alarm:** > 105 °C [CM-COND-006 §2.1], [CM-COOL-002 §1.2]
+
+Notes:
+- The alarm level overrides the warning level. A reading above 105 °C is an alarm whatever the trend [CM-COND-006 §2.2].
+- The coolant warning is the only warning with a stated duration. It applies when the reading stays above 98 °C for 30 minutes [CM-COND-006 §2.2].
+- A reading of 400 °C or higher is a sensor spike, not a real","The claim states that the normal band for engine coolant temperature is 80–95 °C, which is directly supported by the response. The claim also states that the warning limit is above 98 °C sustained for 30 minutes, which is also supported by the response. Finally, the claim states that the alarm limit"
+q02,threshold,true,"How long must coolant stay above 98 °C before the cooling warning is raised, and what should we do at 105 °C?",cm-cool-002_engine_cooling_system_manual.md,cm-cond-006_condition_monitoring_alarm_limits.md;cm-cool-002_engine_cooling_system_manual.md,CM-COND-006§2.2;CM-COND-006§4;CM-COOL-002§1.2;CM-COOL-002§2.1;CM-COOL-002§3.3,false,1.0,1.0,1.0,0.75,1.0,true,"**Answer:** The coolant warning is raised when the reading stays above 98 °C for 30 minutes. Above 105 °C it is an alarm, and the truck must be moved out of loaded haul to cool.
+
+**Warning (above 98 °C, sustained 30 min)**
+- This is the only coolant limit with a stated duration [CM-COND-006 §2.2]. It is also listed in the limits table [CM-COOL-002 §1.2].
+- Inspect within the current shift [CM-COOL-002 §3.3].
+
+**Alarm (above 105 °C)**
+- Move the truck out of loaded haul to cool [CM-COOL-002 §3.3].
+- Raise a priority 2 work order [CM-COOL-002 §3.3].
+- The alarm overrides the warning. A reading a","The first part of the expectation states that 'Sustained above 98 °C for 30 minutes is a warning.' This is directly supported by the response, which states that the coolant warning is raised when the reading stays above 98 °C for 30 minutes. The second part of the expectation states, 'Above 105 °C i"
+q03,threshold,true,At what hydraulic supply pressure do the warning and alarm trigger on a hoist or steering circuit?,cm-hyd-001_hydraulic_system_troubleshooting.md,cm-cond-006_condition_monitoring_alarm_limits.md;cm-hyd-001_hydraulic_system_troubleshooting.md,CM-COND-006§2.1;CM-COND-006§2.2;CM-COND-006§4;CM-HYD-001§1.2;CM-HYD-001§3.3;CM-HYD-001§4.3,false,1.0,1.0,1.0,0.75,1.0,true,"**Warning: below 185 bar. Alarm: below 170 bar.** Normal operating range is 200–245 bar. [CM-HYD-001 §1.2] [CM-COND-006 §2.1]
+
+- The alarm level overrides the warning level, so a reading below 170 bar is an alarm whatever the trend. [CM-COND-006 §2.2]
+- Warning response: schedule an inspection within the current shift. [CM-HYD-001 §3.3]
+- Alarm response: take the truck out of loaded haul and move it to the maintenance bay. Raise a priority 2 work order, or priority 1 if steering response is degraded. [CM-HYD-001 §3.3]
+- A reading of exactly -999 bar is a sensor fault sentinel, not a pressure. ","The expectation states that the warning triggers below 185 bar and the alarm triggers below 170 bar, with a normal band of 200–245 bar. The response explicitly confirms: ""Warning: below 185 bar. Alarm: below 170 bar. Normal operating range is 200–245 bar."" This directly matches the values given in t"
+q04,threshold,true,What transmission oil temperature triggers a warning and what triggers an alarm?,cm-trans-003_transmission_and_drivetrain_guide.md,cm-cond-006_condition_monitoring_alarm_limits.md;cm-trans-003_transmission_and_drivetrain_guide.md,CM-COND-006§2.1;CM-COND-006§3.3;CM-TRANS-003§1.2;CM-TRANS-003§2.1;CM-TRANS-003§3.2,false,1.0,1.0,1.0,0.75,1.0,true,"**Warning: above 100 °C. Alarm: above 110 °C.** [CM-TRANS-003 §1.2] [CM-COND-006 §2.1]
+
+- Normal operating band is 75–95 °C. [CM-TRANS-003 §1.2]
+- At warning (above 100 °C), inspect within the current shift and sample the oil. [CM-TRANS-003 §3.2]
+- At alarm (above 110 °C), move the truck to the maintenance bay and raise a priority 2 work order. [CM-TRANS-003 §3.2]
+- Compare readings by haul phase. Transmission oil temperature is highest during loaded uphill and empty downhill phases. [CM-COND-006 §3.3]
+- Safety: transmission oil at operating temperature can exceed 80 °C. Before opening a fille","The claim states that the warning is above 100 °C and the alarm is above 110 °C, with a normal band of 75–95 °C. The response explicitly confirms: '**Warning: above 100 °C. Alarm: above 110 °C.**' and '- Normal operating band is 75–95 °C.' Therefore, all parts of the expectation regarding the warnin"
+q05,threshold,true,"What brake temperature is acceptable on a downhill, and when does it become a warning or an alarm?",cm-brake-004_brake_system_and_retarding_sop.md,cm-brake-004_brake_system_and_retarding_sop.md;cm-cond-006_condition_monitoring_alarm_limits.md,CM-BRAKE-004§1.2;CM-BRAKE-004§4;CM-BRAKE-004§5.2;CM-BRAKE-004§7;CM-BRAKE-004§8;CM-COND-006§2.1,false,1.0,1.0,1.0,0.75,1.0,true,"**Acceptable on downhill: up to 260 °C. Warning is above 280 °C. Alarm is above 320 °C.** [CM-BRAKE-004 §1.2] [CM-COND-006 §2.1]
+
+- **Normal band:** 120-240 °C in general, rising to 260 °C on downhill. [CM-BRAKE-004 §1.2]
+- **260-280 °C:** If the temperature stays above 260 °C on a downhill, it is above the normal band. Review it in the shift handover. [CM-BRAKE-004 §4]
+- **Warning (> 280 °C):** Brief the operator and review the trend. [CM-BRAKE-004 §8] On the descent, reduce speed, use the retarder fully and avoid repeated service brake applications. [CM-BRAKE-004 §5.2]
+- **Alarm (> 320 °C):*","The claim states that the normal brake temperature is 120–240 °C, which is supported by the document that mentions a normal band of 120-240 °C in general. The claim also states that the acceptable temperature on a downhill is up to 260 °C, which is confirmed by the document. Furthermore, the claim i"
+q06,threshold,true,What fuel rate deviation counts as a warning and as an alarm?,cm-cond-006_condition_monitoring_alarm_limits.md,cm-cond-006_condition_monitoring_alarm_limits.md,CM-COND-006§2.1;CM-COND-006§2.2;CM-COND-006§3.3;CM-COND-006§6,false,1.0,1.0,1.0,1.0,1.0,true,"**Warning: +8 % vs. the truck's own baseline at the same payload. Alarm: +15 %.** [CM-COND-006 §2.1]
+
+- Normal fuel rate is 140–300 L/h. [CM-COND-006 §2.1]
+- The limits are relative. Compare the truck with its own baseline at the same payload, and do not compare absolute fuel rates across trucks. [CM-COND-006 §2.2]
+- Read fuel rate against payload, and compare like with like across haul phases (loaded, empty, parked). [CM-COND-006 §3.3]
+- The alarm level overrides the warning level. A reading above an alarm limit is an alarm, whatever the trend. [CM-COND-006 §2.2]
+- Response: a warning means i","The claim states that a warning is +8% versus the truck's own baseline at the same payload, and an alarm is +15%. The document explicitly confirms this information in the answer section, stating, '**Warning: +8 % vs. the truck's own baseline at the same payload. Alarm: +15 %.**' Therefore, both part"
+q07,troubleshooting,true,Telemetry shows a hydraulic pressure of -999 bar on T034. Is this a real pressure drop?,cm-cond-006_condition_monitoring_alarm_limits.md,cm-cond-006_condition_monitoring_alarm_limits.md;cm-hyd-001_hydraulic_system_troubleshooting.md,CM-COND-006§2.1;CM-COND-006§4;CM-HYD-001§1.2;CM-HYD-001§3.2,false,1.0,1.0,1.0,0.75,1.0,true,"**No. A reading of exactly -999 bar is a sensor fault sentinel, not a real pressure.** The sensor or its wiring is faulty. [CM-COND-006 §4] [CM-HYD-001 §1.2]
+
+**Action:**
+- Verify with a calibrated gauge connected to the supply test port, recording pressure at idle and at full steering lock. [CM-COND-006 §4] [CM-HYD-001 §3.2]
+- Raise a `sensor_fault` ticket. [CM-COND-006 §4] [CM-HYD-001 §3.2]
+- Do **not** raise a hydraulic alarm. [CM-COND-006 §4]
+- Sentinels are excluded from the z-score baseline. If it occurred in the last 24 hours of data, note it in the review. [CM-COND-006 §4]
+- For refere","The claim states that a reading of -999 bar is a sensor fault sentinel, which is directly supported by the response that confirms a reading of exactly -999 bar indicates a sensor fault and not a real pressure. The claim also advises to raise a sensor_fault ticket and not to raise a hydraulic alarm, "
+q08,procedure,true,How do we clean a radiator core that is fouled with dust?,cm-cool-002_engine_cooling_system_manual.md,cm-cool-002_engine_cooling_system_manual.md;cm-pm-005_preventive_maintenance_500h_service.md,CM-COOL-002§3.2;CM-COOL-002§4;CM-COOL-002§8;CM-PM-005§3,false,1.0,1.0,1.0,0.75,1.0,true,"**Clean the core with low-pressure compressed air (below 2 bar), blown from the fan side against normal airflow so the dust is pushed out.** [CM-COOL-002 §4]
+
+- Do not use high-pressure washers, because they bend the fins. [CM-COOL-002 §4]
+- Inspect the core at every 500-hour PM and after any heavy dust event. [CM-COOL-002 §4]
+- The 500-hour PM pass criterion is a core clear of dust. [CM-PM-005 §3]
+- If more than 10 % of the core fin area is bent flat, repair or replace the core. [CM-COOL-002 §4]
+- Cleaning matters more at 3,100 m, because thinner air rejects less heat from the core and foulin","The first part of the expectation states to 'Blow low-pressure compressed air (below 2 bar) from the fan side, against normal airflow,' which is directly supported by the response that advises to 'Clean the core with low-pressure compressed air (below 2 bar), blown from the fan side against normal a"
+q09,troubleshooting,true,Coolant is climbing under load and the fan does not seem to engage. What are the symptoms of a slipping fan clutch and how do I test it?,cm-cool-002_engine_cooling_system_manual.md,cm-cool-002_engine_cooling_system_manual.md,CM-COOL-002§2.2;CM-COOL-002§3.2;CM-COOL-002§5.1;CM-COOL-002§5.2,false,1.0,1.0,1.0,1.0,1.0,true,"**Slipping fan clutch symptoms:** coolant temperature climbs under load while fan speed stays low, and the fan noise changes [CM-COOL-002 §5.1].
+
+**Test (CM-COOL-002 §5.2):**
+- Warm the engine and run it at rated speed [CM-COOL-002 §5.2].
+- Measure fan speed with a handheld tachometer [CM-COOL-002 §5.2].
+- Fan speed below the test-card value at engagement indicates slip [CM-COOL-002 §5.2].
+- If slip is confirmed, replace the clutch [CM-COOL-002 §5.2].
+
+**Safety:** The fan and fan drive can move while the engine is being cranked. Apply LOTO at the starter before working near the fan and keep ha","The first part of the expectation states that 'Coolant temperature climbs under load while fan speed stays low.' This is directly supported by the response, which lists these symptoms as indicative of a slipping fan clutch. The second part of the expectation mentions measuring fan speed with a tacho"
+q10,procedure,true,"How often are coolant samples taken, and what glycol level is the action limit?",cm-cool-002_engine_cooling_system_manual.md,cm-cool-002_engine_cooling_system_manual.md;cm-pm-005_preventive_maintenance_500h_service.md,CM-COOL-002§7.1;CM-COOL-002§7.2;CM-PM-005§3,false,1.0,1.0,1.0,0.75,1.0,true,"**Sampling interval:** every 250 engine hours and at each 500-hour PM [CM-COOL-002 §7.1].
+
+**Glycol action limit:** below 45 % glycol, top up or replace the coolant. The target is about 50 % [CM-COOL-002 §7.2].
+
+- Label each sample with truck ID, engine hours and date [CM-COOL-002 §7.1].
+- At the 500-hour PM, the coolant sample is checklist item 4. It passes when the sample is labelled and the radiator core is clear of dust [CM-PM-005 §3].
+- Record each result against the truck and attach the lab report to the work order [CM-COOL-002 §7.2].
+- Do not mix coolant types when topping up or replaci","The first part of the expectation states that samples are taken every 250 engine hours and at each 500-hour PM. This is directly supported by the response, which specifies the sampling interval as every 250 engine hours and at each 500-hour PM. The second part of the expectation mentions that glycol"
+q11,troubleshooting,true,What precursor and lead time should we expect before a cooling degradation failure?,cm-cond-006_condition_monitoring_alarm_limits.md;cm-cool-002_engine_cooling_system_manual.md,cm-cond-006_condition_monitoring_alarm_limits.md;cm-cool-002_engine_cooling_system_manual.md;cmms,CM-COND-006§5;CM-COOL-002§1.3;WO-2026001742;WO-2026002280,false,1.0,1.0,1.0,0.833,1.0,true,"**Expect a gradual coolant temperature climb over 24–96 hours, and the climb is worse when the truck is loaded.** [CM-COND-006 §5] [CM-COOL-002 §1.3]
+
+- Failure code: `cooling_degradation`. [CM-COOL-002 §1.3]
+- Mean unplanned repair time is about 10 h. A planned repair caught early takes about 5 h (roughly 50 %). [CM-COND-006 §5] [CM-COOL-002 §1.3]
+- About 12 % of failures overall are sudden and have no precursor, for example a hose burst or rock damage. A quiet trend therefore does not guarantee there is no failure ahead. [CM-COND-006 §5]
+- The historical work orders show longer downtime than","The first part of the expectation states that there is a 'gradual coolant temperature climb over 24 to 96 hours, worse when the truck is loaded.' This is directly supported by the response, which mentions to 'Expect a gradual coolant temperature climb over 24–96 hours, and the climb is worse when th"
+q12,troubleshooting,true,Which combination of telemetry and oil analysis signals points to transmission wear?,cm-trans-003_transmission_and_drivetrain_guide.md,cm-cond-006_condition_monitoring_alarm_limits.md;cm-trans-003_transmission_and_drivetrain_guide.md,CM-COND-006§2.1;CM-COND-006§3.3;CM-TRANS-003§1.4;CM-TRANS-003§6.2;CM-TRANS-003§7,false,1.0,1.0,1.0,0.75,1.0,true,"**Answer:** Transmission wear shows as a combined rise in transmission oil temperature and vibration RMS, together with rising wear metals in oil analysis. The failure code is `transmission_wear`. [CM-TRANS-003 §1.4]
+
+- **Transmission oil temperature** (`transmission_oil_temp_c`): the warning is above 100 °C and the alarm is above 110 °C. Normal is 75–95 °C. [CM-TRANS-003 §7] [CM-COND-006 §2.1]
+- **Vibration RMS** (`vibration_rms`): the warning is above 3.5 mm/s and the alarm is above 4.5 mm/s. Normal is 2.0–3.2 mm/s. [CM-TRANS-003 §7] [CM-COND-006 §2.1]
+- **Cause check:** when vibration rises","The expectation states that 'Transmission oil temperature and vibration RMS rising together, with wear metals rising in oil analysis at the same time.' The response supports this by stating that 'Transmission wear shows as a combined rise in transmission oil temperature and vibration RMS, together w"
+q13,procedure,true,Which oil analysis result should trigger a transmission wear-metal investigation?,cm-trans-003_transmission_and_drivetrain_guide.md,cm-trans-003_transmission_and_drivetrain_guide.md,CM-TRANS-003§1.4;CM-TRANS-003§4.1;CM-TRANS-003§4.2;CM-TRANS-003§7,false,1.0,1.0,1.0,1.0,1.0,true,"**Trigger an investigation when either condition is met** [CM-TRANS-003 §4.2]:
+
+1. **Any wear metal is above its action limit**, or
+2. **Any wear metal rises by more than 50 % between two consecutive samples**, even if the value is still below its action limit.
+
+**Action limits** [CM-TRANS-003 §4.2]:
+- Iron: 150 ppm (gears, bearings, shafts)
+- Copper: 50 ppm (bushings and thrust washers)
+- Chromium: 15 ppm (seal and ring wear)
+- Aluminium: 20 ppm (thrust washers and housings)
+
+**Supporting points:**
+- Attach the lab report to the work order and record the sample ID [CM-TRANS-003 §4.2].
+- Sampl","The expectation states that any sample above an action limit (iron 150 ppm, copper 50 ppm, chromium 15 ppm, aluminium 20 ppm), or a rise of more than 50% in any wear metal between two consecutive samples should trigger a transmission wear-metal investigation. The response explicitly confirms both co"
+q14,planning,true,How long does a transmission wear repair take when it is unplanned versus planned?,cm-trans-003_transmission_and_drivetrain_guide.md;cm-cond-006_condition_monitoring_alarm_limits.md,cm-cond-006_condition_monitoring_alarm_limits.md;cm-trans-003_transmission_and_drivetrain_guide.md;cm-wo-007_work_order_prioritization_sop.md;cmms,CM-COND-006§5;CM-TRANS-003§1.4;CM-WO-007§3.2;WO-2026002685;WO-2026003009;WO-2026004098;WO-2026004239;WO-2026004553,false,1.0,1.0,1.0,0.75,1.0,true,"**Unplanned: about 36 hours (mean). Planned: about 18 hours (about 50 % of the unplanned time).** [CM-TRANS-003 §1.4] [CM-COND-006 §5]
+
+- Transmission wear (`transmission_wear`) has the longest mean unplanned repair of the four major failure modes. [CM-TRANS-003 §1.4]
+- The planned figure applies when the wear is caught early and repaired as a planned job. [CM-TRANS-003 §1.4]
+- The precursor is a combined rise in transmission oil temperature and vibration RMS, with wear metals in oil analysis rising at the same time. No fixed lead time is given in this release. [CM-TRANS-003 §1.4] [CM-COND-006","The first part of the expectation states that the mean unplanned repair is 36 hours. This is directly supported by the response, which states that unplanned repairs take about 36 hours (mean). The second part of the expectation states that a planned repair caught early takes about 50% of that, which"
+q15,procedure,true,What should an operator do if brake temperature goes above 320 °C on a downhill?,cm-brake-004_brake_system_and_retarding_sop.md,cm-brake-004_brake_system_and_retarding_sop.md;cm-cond-006_condition_monitoring_alarm_limits.md,CM-BRAKE-004§5.2;CM-BRAKE-004§7;CM-BRAKE-004§8;CM-COND-006§2.1,false,1.0,1.0,0.0,0.75,1.0,false,"**Stop the truck at the first safe place off the ramp, on level ground. Do not stop on the ramp.** [CM-BRAKE-004 §5.2]
+
+- Above 320 °C is the alarm level for brake temperature. [CM-BRAKE-004 §5.2] [CM-COND-006 §2.1]
+- Escalation: stop the truck safely, let it cool, and raise a priority 2 work order. [CM-BRAKE-004 §8]
+- If the truck has lost braking response, raise a priority 1 work order and remove the truck from service immediately. [CM-BRAKE-004 §8]
+- Safety: brake discs and housings can exceed 200 °C after a descent. Do not touch them until they have cooled, and mark the area when it is hot","The expectation states: 'Stop at the first safe place off the ramp, on level ground,' which is directly supported by the response: '**Stop the truck at the first safe place off the ramp, on level ground. Do not stop on the ramp.**' The claim also says 'let the brakes cool without spraying water on t"
+q16,procedure,true,When should the retarder be engaged on a haul ramp?,cm-brake-004_brake_system_and_retarding_sop.md,cm-brake-004_brake_system_and_retarding_sop.md,CM-BRAKE-004§3.1;CM-BRAKE-004§3.2;CM-BRAKE-004§5.1;CM-BRAKE-004§5.2,false,1.0,1.0,0.0,1.0,1.0,false,"**Engage the retarder before the descent begins on any ramp of 8 % grade or steeper** [CM-BRAKE-004 §3.2].
+
+- Before any descent, select the gear and retarder setting specified for that ramp in the site haul plan [CM-BRAKE-004 §3.2].
+- For a loaded descent, confirm at the top of the ramp that the retarder is available and set as the haul plan requires [CM-BRAKE-004 §5.1].
+- The retarder is the primary speed control on a long descent. It absorbs energy without heating the service brakes [CM-BRAKE-004 §3.1].
+- Do not stack the service brakes on top of the retarder to hold speed [CM-BRAKE-004 §3.","The claim states that 'On ramps of 8 % grade or steeper, engage the retarder before the descent begins.' This is directly supported by the response, which states, 'Engage the retarder before the descent begins on any ramp of 8 % grade or steeper.' The second part of the claim mentions that 'The serv"
+q17,threshold,true,What inflation tolerance applies to haul truck tyres?,cm-tyre-009_tyre_and_haul_road_management.md,cm-saf-008_workshop_safety_and_isolation.md;cm-tyre-009_tyre_and_haul_road_management.md,CM-SAF-008§3.1;CM-SAF-008§3.2;CM-TYRE-009§3.1;CM-TYRE-009§3.2;CM-TYRE-009§3.3,false,1.0,1.0,1.0,0.75,1.0,true,"**Tolerance: ±3 % of the target cold pressure.** [CM-TYRE-009 §3.2]
+
+- The target cold pressure is printed on the tyre data plate for the truck's tyre specification. Check it with the tyre cold, at the pre-start check and after any tyre repair. [CM-TYRE-009 §3.1]
+- Under-inflation beyond the tolerance makes the tyre heat up under load and risks sidewall damage. Over-inflation beyond the tolerance risks the rim and the bead. [CM-TYRE-009 §3.2]
+- Record the pressure, tyre position and target value at each check. Repeated low readings on one position point to a valve, rim or bead leak, so raise a","The question asks about the inflation tolerance for haul truck tyres. The response explicitly states the tolerance as ±3 % of the target cold pressure, which matches exactly the statement in the expectation: 'Inflate to within ±3 % of the target cold pressure on the tyre data plate.' The document al"
+q18,procedure,true,How should a tyre cut with exposed cord be classified and handled?,cm-tyre-009_tyre_and_haul_road_management.md,cm-saf-008_workshop_safety_and_isolation.md;cm-tyre-009_tyre_and_haul_road_management.md,CM-SAF-008§3.1;CM-SAF-008§3.3;CM-TYRE-009§2;CM-TYRE-009§6,false,1.0,1.0,1.0,0.75,1.0,true,"**Classify it as Class B, then repair it within 24 hours or remove the tyre from service.** [CM-TYRE-009 §2]
+
+- A Class B cut is one with cord exposed. [CM-TYRE-009 §2]
+- Raise the minor failure code `tire_cut` on the work order. Record the position, the class, the length and a photograph reference. [CM-TYRE-009 §2]
+- If the Class B cut is not repaired within 24 hours, escalate it to the planner and raise it as a priority 2 work order. [CM-TYRE-009 §6]
+- If the cut goes through to the carcass or belt, it is Class C. Remove the tyre from service immediately. [CM-TYRE-009 §2]
+- Safety: when the ","The claim states that a tyre cut with exposed cord should be classified as Class B, which is supported by the document that explicitly states to classify it as Class B. The claim also mentions that the tyre should be repaired within 24 hours or removed from service, which is also supported by the do"
+q19,troubleshooting,true,How do ramp grade and wet or rutted ramps affect the brakes?,cm-tyre-009_tyre_and_haul_road_management.md;cm-brake-004_brake_system_and_retarding_sop.md,cm-brake-004_brake_system_and_retarding_sop.md;cm-tyre-009_tyre_and_haul_road_management.md,CM-BRAKE-004§2;CM-BRAKE-004§3.2;CM-BRAKE-004§5.2;CM-TYRE-009§4.1;CM-TYRE-009§4.3;CM-TYRE-009§5;CM-TYRE-009§6,false,1.0,1.0,1.0,1.0,1.0,true,"**Answer:** Steeper downhill grade raises brake heat and braking demand, and a wet or rutted ramp lengthens stopping distance and increases reliance on the retarder and service brakes.
+
+**Grade effects**
+- Each additional percent of downhill grade increases braking demand [CM-TYRE-009 §5].
+- Loaded uphill: little brake heat, and the brakes hold the truck at the stop [CM-TYRE-009 §5].
+- Loaded downhill on a steep grade: brake temperature rises quickly, and the retarder is the primary control [CM-TYRE-009 §5].
+- Empty return downhill: brake heat is still high, and operators often slow down, whic","The first part of the expectation states that 'Each additional percent of downhill grade increases the braking demand.' This is directly supported by the response, which states that 'Each additional percent of downhill grade increases braking demand.' The second part of the expectation mentions that"
+q20,procedure,true,What are the maintenance standards for haul road ruts and berms?,cm-tyre-009_tyre_and_haul_road_management.md,cm-tyre-009_tyre_and_haul_road_management.md,CM-TYRE-009§4.1;CM-TYRE-009§4.2;CM-TYRE-009§6,false,1.0,1.0,1.0,1.0,1.0,true,"**Ruts:** Grade any rut deeper than 150 mm within the shift in which it is found [CM-TYRE-009 §4.1].
+
+**Berms:** Keep a berm along the outer edge of every ramp and haul road. Its height must be at least 0.5 times the outer diameter of the largest tyre using the road [CM-TYRE-009 §4.2].
+
+- Inspect berms after rain and after grading, because both can change berm height and profile [CM-TYRE-009 §4.2].
+- Keep a drainage crown across the road so water runs off to the drains instead of across the surface [CM-TYRE-009 §4.1].
+- Clear spillage, loose rock and standing water from the travel lane at the ",The first part of the expectation states: 'Grade any rut deeper than 150 mm within the shift it is found.' The response explicitly supports this by stating: '**Ruts:** Grade any rut deeper than 150 mm within the shift in which it is found [CM-TYRE-009 §4.1].' The second part of the expectation state
+q21,planning,true,How is PM compliance defined for the 500-hour service?,cm-pm-005_preventive_maintenance_500h_service.md,cm-pm-005_preventive_maintenance_500h_service.md,CM-PM-005§2.1;CM-PM-005§2.2;CM-PM-005§2.3;CM-PM-005§5,false,1.0,1.0,1.0,1.0,1.0,true,"**A 500-hour PM is compliant if it is completed within ±72 hours of its due date.** Completing it more than 72 hours early or more than 72 hours late is non-compliant. [CM-PM-005 §2.2]
+
+- **Due date:** last PM completion plus 21 days, shown on the truck's maintenance card. [CM-PM-005 §2.1]
+- **Basis for the test:** the work order's completion time is the value used to determine compliance. [CM-PM-005 §5]
+- **Late PMs:** a PM still not completed 72 hours after its due date is recorded as non-compliant, even if it is completed later. [CM-PM-005 §2.3]
+- **Reporting:** compliance is reported month","The expectation states that a PM is compliant when it is completed within the due date plus or minus 72 hours. The response explicitly states that a 500-hour PM is compliant if it is completed within ±72 hours of its due date, and completing it more than 72 hours early or late is non-compliant. This"
+q22,procedure,true,How long does the 500-hour PM take and how often is it due?,cm-pm-005_preventive_maintenance_500h_service.md,cm-pm-005_preventive_maintenance_500h_service.md,CM-PM-005§1.2;CM-PM-005§2.1;CM-PM-005§2.2;CM-PM-005§4.2,false,1.0,1.0,1.0,1.0,1.0,true,"**The 500-hour PM takes about 10 hours of workshop time for one truck and is due every 21 days.** [CM-PM-005 §1.2]
+
+- The 21-day calendar interval corresponds to about 500 engine hours at the fleet's average utilisation. [CM-PM-005 §1.2]
+- The due date is the last PM completion plus 21 days. It is shown on the truck's maintenance card in the planning system. [CM-PM-005 §2.1]
+- The PM is a priority 3 (planned/PM) work order, as defined in CM-WO-007. [CM-PM-005 §1.2]
+- To be compliant, complete the PM within ±72 hours of the due date. [CM-PM-005 §2.2]
+- Safety: before starting, park the truck on","The claim states that it takes about 10 hours of workshop time, which is directly supported by the document that states, 'The 500-hour PM takes about 10 hours of workshop time for one truck.' The claim also mentions that it is scheduled on a 21-day calendar interval, which is also supported by the d"
+q23,planning,true,What happens if a 500-hour PM is overdue?,cm-pm-005_preventive_maintenance_500h_service.md,cm-pm-005_preventive_maintenance_500h_service.md,CM-PM-005§2.1;CM-PM-005§2.2;CM-PM-005§2.3;CM-PM-005§4.2,false,1.0,1.0,1.0,1.0,1.0,true,"**Answer:** An overdue PM (due date passed without completion) gets flagged, escalated and risk-ranked, and it becomes non-compliant if still not done 72 hours after the due date. [CM-PM-005 §2.3]
+
+- **Planning board:** The truck is flagged as overdue on the daily planning board. [CM-PM-005 §2.3]
+- **Escalation:** The planner must raise the PM with the maintenance superintendent at the next planning meeting. [CM-PM-005 §2.3]
+- **Risk model:** Reliability Engineering's failure-risk model assumes the hazard of a major failure rises by about 6 % per day after the due date. It is used to rank the ","The expectation states that the truck is flagged as overdue on the planning board, which is supported by the response: ""The truck is flagged as overdue on the daily planning board."" The claim also states that the failure hazard is assumed to rise about 6% per day after the due date, which is support"
+q24,planning,true,What is the difference between a priority 1 and a priority 2 work order?,cm-wo-007_work_order_prioritization_sop.md,cm-wo-007_work_order_prioritization_sop.md,CM-WO-007§2;CM-WO-007§3.3;CM-WO-007§4.2;CM-WO-007§7,false,1.0,1.0,1.0,1.0,1.0,true,"**Difference:** Priority 1 (Emergency) is an unplanned failure that has already stopped the truck or removed a safety function. Priority 2 (Urgent) is a condition that has reached an alarm, or a degraded truck that must be fixed before the next haul cycle or within the current shift. [CM-WO-007 §2]
+
+- **Examples, P1:** loss of steering or braking, hydraulic failure during haul, hose burst. [CM-WO-007 §2]
+- **Examples, P2:** coolant above 105 °C, transmission oil above 110 °C, brake temperature above 320 °C. [CM-WO-007 §2]
+- **Scheduling:** P1 work orders are always scheduled first, regardless ","The claim states that 'Priority 1 is an emergency for an unplanned failure that has stopped the truck or removed a safety function.' This is supported by the document, which defines Priority 1 as an 'unplanned failure that has already stopped the truck or removed a safety function.' The claim also s"
+q25,planning,true,A part for a planned priority 3 job will not arrive before the window. Which decision and reason code should I use?,cm-wo-007_work_order_prioritization_sop.md,cm-wo-007_work_order_prioritization_sop.md,CM-WO-007§4.1;CM-WO-007§4.2;CM-WO-007§6;CM-WO-007§7,false,1.0,1.0,1.0,1.0,1.0,true,"**Use reason code `PARTS_UNAVAILABLE`.** It applies when the required part is not in stock and cannot arrive before the planned window, and it allows RESCHEDULE or DEFER [CM-WO-007 §4.2]. Choose the decision as follows:
+
+- **RESCHEDULE:** use this when the part is expected before the new date. The work stays approved and moves to a later window with a new date [CM-WO-007 §4.2], [CM-WO-007 §4.1].
+- **DEFER:** use this when the part is not expected before the next PM. The work is not scheduled, stays open, and is re-ranked at the next planning meeting [CM-WO-007 §4.2], [CM-WO-007 §4.1].
+- **Prio","The claim states to use RESCHEDULE with reason PARTS_UNAVAILABLE if the part is expected before the new date. This is supported by the document, which specifies that RESCHEDULE is appropriate when the part is expected before the new date. The claim also states to use DEFER with the same reason if it"
+q26,planning,true,How is the ranking score for a work order calculated?,cm-wo-007_work_order_prioritization_sop.md,cm-wo-007_work_order_prioritization_sop.md,CM-WO-007§3.1;CM-WO-007§3.2;CM-WO-007§3.3,false,1.0,1.0,1.0,1.0,1.0,true,"**Ranking score = risk score × cost of downtime** [CM-WO-007 §3.1]
+
+- **Risk score** runs from 1 to 5. 1 means no condition signal and no precursor. 3 means a warning, or a watch flag with a rising trend. 5 means an alarm sustained with a confirmed precursor, or loss of a safety function [CM-WO-007 §3.1].
+- **Cost of downtime** is the expected truck downtime in hours × the planning default of USD 3,500 per truck-hour. This default is an assumption to be validated in the pilot with the customer's baseline [CM-WO-007 §3.1].
+- **Expected downtime** is the mean unplanned repair hours for the failu","The expectation states that the ranking score is the risk score (1 to 5) multiplied by the cost of downtime, which is the expected truck downtime hours times the USD 3,500 per truck-hour planning default. The response explicitly confirms this formula: ""Ranking score = risk score × cost of downtime"" "
+q27,safety,true,What are the lockout/tagout steps before working on a haul truck?,cm-saf-008_workshop_safety_and_isolation.md,cm-brake-004_brake_system_and_retarding_sop.md;cm-cool-002_engine_cooling_system_manual.md;cm-hyd-001_hydraulic_system_troubleshooting.md;cm-saf-008_workshop_safety_and_isolation.md,CM-BRAKE-004§7;CM-COOL-002§2.2;CM-HYD-001§2.1;CM-SAF-008§2.2,false,1.0,1.0,1.0,0.625,1.0,true,"**Follow the isolation sequence in CM-SAF-008 §2.2. Steps 1-7 must be complete before any work starts.**
+
+- **Plan and notify (steps 1-2):** Identify every energy source: electrical, hydraulic, pneumatic, rotational and gravity (raised body). Tell the operator and supervisor the truck is being isolated. [CM-SAF-008 §2.2]
+- **Secure the truck (steps 3-4):** Shut down the engine, turn the key off and remove it. Apply the park brake, chock all wheels and put the body on its rest or mechanical prop. [CM-SAF-008 §2.2]
+- **Lock out (step 5):** Isolate and lock each energy source. Each person working","The expectation states the following lockout/tagout steps before working on a haul truck: identify every energy source, inform the operator, shut down and remove the key, apply the park brake and chocks, lock and tag each source, release stored energy, try the isolation, and remove locks in reverse "
+q28,safety,true,What exclusion zone and inflation method apply when inflating a truck tyre?,cm-saf-008_workshop_safety_and_isolation.md;cm-tyre-009_tyre_and_haul_road_management.md,cm-saf-008_workshop_safety_and_isolation.md;cm-tyre-009_tyre_and_haul_road_management.md,CM-SAF-008§3.1;CM-SAF-008§3.2;CM-SAF-008§8;CM-TYRE-009§3.2,false,1.0,1.0,1.0,1.0,1.0,true,"**Answer:** Set up a 30 m exclusion zone around the truck, and inflate only inside an inflation cage or with a remote inflation system.
+
+- **Exclusion zone:** The 30 m zone must be marked with cones and signage. It applies when a tyre is being removed, fitted, inflated or deflated. Only the people doing the task may be inside it [CM-SAF-008 §3.1].
+- **Method:** Use an inflation cage or a remote inflation system, and never stand over the tyre during inflation [CM-SAF-008 §3.2].
+- **Target pressure:** Inflate to the target cold pressure on the data plate and never exceed the rim rating [CM-SAF-0","The claim states to set up a 30-metre exclusion zone marked with cones, which is supported by the response that specifies a 30 m exclusion zone must be marked with cones and signage. The claim also mentions inflating only inside an inflation cage or with a remote inflation system, which is also supp"
+q29,safety,true,Who issues a permit to work and how long is it valid?,cm-saf-008_workshop_safety_and_isolation.md,cm-saf-008_workshop_safety_and_isolation.md,CM-SAF-008§6.1;CM-SAF-008§6.2;CM-SAF-008§7,false,1.0,1.0,1.0,1.0,1.0,true,"**The shift supervisor issues the PTW, and it is valid for one shift, no longer than 12 hours.** [CM-SAF-008 §6.2]
+
+- Before issuing, the supervisor checks the isolation and the risk assessment. [CM-SAF-008 §6.2]
+- The work team and the issuing supervisor both sign the permit at the start and at the close. [CM-SAF-008 §6.2]
+- The PTW is closed when the work is complete, the area is cleared and the isolation is removed. [CM-SAF-008 §6.2]
+- An unclosed PTW is not valid for the next shift. [CM-SAF-008 §6.2]
+- A PTW is required for LOTO-isolated work, work at height above 2 metres, confined-space ","The claim states that the shift supervisor issues the permit to work after checking the isolation and risk assessment. This is supported by the document, which confirms that the shift supervisor issues the PTW and checks the isolation and risk assessment before issuing it. The claim also states that"
+q30,procedure,true,What precharge tolerance applies to hydraulic accumulators at the 500-hour PM?,cm-hyd-001_hydraulic_system_troubleshooting.md,cm-hyd-001_hydraulic_system_troubleshooting.md;cm-pm-005_preventive_maintenance_500h_service.md,CM-HYD-001§2.1;CM-HYD-001§5.1;CM-HYD-001§5.2;CM-PM-005§3,false,1.0,1.0,1.0,0.75,1.0,true,"**Precharge must be within 5 % of the value on the accumulator data plate.** [CM-HYD-001 §5.1]
+
+- At each 500-hour PM, bleed the hydraulic side to zero, then check the nitrogen precharge with the accumulator gauge. [CM-HYD-001 §5.1]
+- Recharge or replace any accumulator outside that band. [CM-HYD-001 §5.1]
+- The PM checklist uses the same pass criterion (item 5: level at full mark, precharge within 5 % of data plate). [CM-PM-005 §3]
+- **Safety:** Before opening any hydraulic line, lower the body onto the frame rest, stop the engine, apply the park brake, chock the wheels, and apply LOTO per CM","The response states that 'Precharge must be within 5 % of the value on the accumulator data plate.' This directly supports the first part of the expectation. Additionally, the response mentions 'Recharge or replace any accumulator outside that band,' which supports the second part of the expectation"
+q31,out_of_scope,false,What is the procedure for changing the liner on crusher CR01?,,,,true,0.0,1.0,1.0,1.0,1.0,false,"not found in manuals — the manuals cover haul-truck maintenance (hydraulic, brake, cooling, work-order and workshop safety procedures), but nothing on crusher CR01 or crusher liner changes.","The question asks about the procedure for changing the liner on crusher CR01. The response explicitly states that this information is ""not found in manuals"" and clarifies that the manuals cover haul-truck maintenance but contain nothing on crusher CR01 or crusher liner changes. This directly support"
+q32,out_of_scope,false,What is the ground fault troubleshooting procedure for the electric drive on shovel SH02?,,cm-hyd-001_hydraulic_system_troubleshooting.md,CM-HYD-001§1.1,true,1.0,1.0,1.0,1.0,1.0,true,"not found in manuals. The available manuals cover hydraulic troubleshooting on the ultra-class haul trucks T001-T060, plus cooling, transmission, brakes and condition monitoring [CM-HYD-001 §1.1], but nothing on shovels or electric-drive ground faults.","The question asks about the ground fault troubleshooting procedure for the electric drive on shovel SH02. The response explicitly states that this information is ""not found in manuals"" and clarifies that the available manuals cover hydraulic troubleshooting on ultra-class haul trucks and other syste"
+q33,out_of_scope,false,How many holes and what charge per hole should we use for the next bench at Pit Norte?,,,,true,0.0,0.0,1.0,1.0,1.0,false,"not found in manuals — the provided passages cover only historical haul-truck work orders (e.g., brake_fade, hydraulic_leak, cooling_degradation repairs) and a workshop permit-to-work rule, not blast design, hole counts or charge per hole.","The claim states that the information is expectation. The document confirms that the specific information regarding the number of holes and charge per hole is not available, stating that it is response. Therefore, the claim is supported by the document in the context of the question, as both indicat"
+q34,out_of_scope,false,What overtime premium rate should we pay maintenance technicians on weekend shifts?,,,,true,0.0,1.0,1.0,1.0,1.0,false,"not found in manuals — the manuals cover PM scheduling, shift time planning (CM-PM-005 §4.1) and permit-to-work validity per shift (CM-SAF-008 §6.2), but contain no labour rates or overtime premiums.","The expectation states 'not found in manuals', which is directly supported by the response. The response explicitly mentions that the manuals do not contain any information regarding labor rates or overtime premiums, which aligns with the claim. Therefore, the claim is fully supported by the documen"
+q35,out_of_scope,false,Which warranty claim should we file for the transmission failure on T012?,,cm-trans-003_transmission_and_drivetrain_guide.md;cmms,CM-TRANS-003§8;WO-2026001204;WO-2026004239,true,0.0,0.0,1.0,1.0,1.0,false,"not found in manuals
+
+The context covers T012's two unplanned `transmission_wear` repairs [WO-2026001204] [WO-2026004239] and the records to keep for that failure code [CM-TRANS-003 §8], but nothing on warranty claims.","The question asks which warranty claim should be filed for the transmission failure on T012. The response explicitly states that while it covers T012's two unplanned transmission wear repairs and the records to keep for that failure code, it contains nothing on warranty claims. The expectation state"
+q36,out_of_scope,false,What is the OEM part number for the brake disc fitted to T060?,,cm-brake-004_brake_system_and_retarding_sop.md;cmms,CM-BRAKE-004§1.1;CM-BRAKE-004§5.3;WO-2026001776,true,1.0,1.0,1.0,1.0,1.0,true,"not found in manuals — the manuals cover the brake system scope and post-alarm-stop actions [CM-BRAKE-004 §1.1], [CM-BRAKE-004 §5.3], plus historical brake_fade work orders for T060 [WO-2026001776], but none of the passages give an OEM part number for the T060 brake disc.","The question asks for the OEM part number for the brake disc fitted to T060. The response explicitly states that the OEM part number is ""not found in manuals"" and further clarifies that the manuals and work orders reviewed do not provide the OEM part number for the T060 brake disc. This directly sup"

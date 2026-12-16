@@ -1,0 +1,86 @@
+# 20 benchmark questions for the Cordillera APM Genie Agent, each with the expected (ground-truth) SQL.
+# The genie_benchmark task asks Genie each question, executes Genie's SQL and the expected SQL, and compares
+# result sets (order-insensitive, numeric tolerance). Dates are relative to the latest data date, because the
+# synthetic dataset has a fixed clock (data ends 2026-12-14).
+catalog: fe_bar_cordillera
+questions:
+  - id: b01
+    persona: executive
+    question: "What was the fleet physical availability by pit over the whole period?"
+    sql: "SELECT pit_id, ROUND(SUM(available_hours) / SUM(calendar_hours), 4) AS physical_availability FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY pit_id"
+  - id: b02
+    persona: executive
+    question: "What is the total unplanned downtime cost in USD per pit?"
+    sql: "SELECT pit_id, SUM(unplanned_downtime_cost_usd) AS unplanned_downtime_cost_usd FROM fe_bar_cordillera.gold.downtime_cost_by_site GROUP BY pit_id ORDER BY unplanned_downtime_cost_usd DESC"
+  - id: b03
+    persona: planner
+    question: "Which 5 haul trucks have the highest failure risk today?"
+    sql: "SELECT truck_id, risk_score FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest ORDER BY risk_score DESC LIMIT 5"
+  - id: b04
+    persona: planner
+    question: "How many trucks are in the high risk band today?"
+    sql: "SELECT COUNT(*) AS high_risk_trucks FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest AND risk_band = 'high'"
+  - id: b05
+    persona: planner
+    question: "What is the PM compliance by pit over the whole period?"
+    sql: "SELECT pit_id, ROUND(SUM(pm_on_time) / SUM(pm_due), 4) AS pm_compliance FROM fe_bar_cordillera.gold.pm_compliance_weekly GROUP BY pit_id ORDER BY pit_id"
+  - id: b06
+    persona: engineer
+    question: "What is the MTBF in operating hours by pit?"
+    sql: "SELECT pit_id, ROUND(SUM(operating_hours) / SUM(major_failures), 1) AS mtbf_hours FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY pit_id"
+  - id: b07
+    persona: engineer
+    question: "Which pit has the highest total major failures?"
+    sql: "SELECT pit_id, SUM(major_failures) AS major_failures FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY major_failures DESC LIMIT 1"
+  - id: b08
+    persona: executive
+    question: "Show total tons delivered to the crushers per month"
+    sql: "SELECT DATE_TRUNC('MONTH', date) AS month, ROUND(SUM(tons_delivered), 0) AS tons_delivered FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY 1 ORDER BY 1"
+  - id: b09
+    persona: executive
+    question: "Which pit had the highest unplanned downtime cost in November 2026?"
+    sql: "SELECT pit_id, unplanned_downtime_cost_usd FROM fe_bar_cordillera.gold.downtime_cost_by_site WHERE month = DATE'2026-11-01' ORDER BY unplanned_downtime_cost_usd DESC LIMIT 1"
+  - id: b10
+    persona: planner
+    question: "What is the average failure risk score by pit today?"
+    sql: "SELECT pit_id, ROUND(AVG(risk_score), 4) AS avg_risk_score FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest GROUP BY pit_id ORDER BY pit_id"
+  - id: b11
+    persona: executive
+    question: "How many USD could we avoid today if we act on all high-risk alerts?"
+    sql: "SELECT SUM(usd_avoided_if_actioned) AS usd_avoided FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest AND risk_band = 'high'"
+  - id: b12
+    persona: engineer
+    question: "What are the top 3 risk drivers for the truck with the highest risk today?"
+    sql: "SELECT d.driver_rank, d.feature FROM fe_bar_cordillera.gold.failure_risk_drivers d WHERE d.is_latest AND d.truck_id = (SELECT truck_id FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest ORDER BY risk_score DESC LIMIT 1) ORDER BY d.driver_rank"
+  - id: b13
+    persona: planner
+    question: "How many trucks are currently down for unplanned maintenance?"
+    sql: "SELECT COUNT(*) AS trucks_down_unplanned FROM fe_bar_cordillera.gold.truck_health_snapshot WHERE current_status = 'down_unplanned'"
+  - id: b14
+    persona: planner
+    question: "Which trucks have their preventive maintenance overdue by more than 3 days?"
+    sql: "SELECT truck_id, pm_overdue_days FROM fe_bar_cordillera.gold.truck_health_snapshot WHERE pm_overdue_days > 3 ORDER BY pm_overdue_days DESC"
+  - id: b15
+    persona: executive
+    question: "Show the weekly fleet physical availability for the last 8 weeks of data"
+    sql: "SELECT DATE_TRUNC('WEEK', date) AS week, ROUND(SUM(available_hours) / SUM(calendar_hours), 4) AS physical_availability FROM fe_bar_cordillera.gold.fleet_availability_daily WHERE date > (SELECT MAX(date) FROM fe_bar_cordillera.gold.fleet_availability_daily) - INTERVAL 56 DAYS GROUP BY 1 ORDER BY 1"
+  - id: b16
+    persona: executive
+    question: "¿Cuál fue la disponibilidad física por rajo en noviembre 2026?"
+    sql: "SELECT pit_id, ROUND(SUM(available_hours) / SUM(calendar_hours), 4) AS disponibilidad FROM fe_bar_cordillera.gold.fleet_availability_daily WHERE date >= DATE'2026-11-01' AND date < DATE'2026-12-01' GROUP BY pit_id ORDER BY pit_id"
+  - id: b17
+    persona: engineer
+    question: "¿Cuántas fallas mayores hubo por mes?"
+    sql: "SELECT DATE_TRUNC('MONTH', date) AS month, SUM(major_failures) AS major_failures FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY 1 ORDER BY 1"
+  - id: b18
+    persona: executive
+    question: "What is the utilization of availability by pit?"
+    sql: "SELECT pit_id, ROUND(SUM(operating_hours) / SUM(available_hours), 4) AS utilization FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY pit_id"
+  - id: b19
+    persona: planner
+    question: "Which trucks had 30-day availability below 88%?"
+    sql: "SELECT truck_id, availability_30d FROM fe_bar_cordillera.gold.truck_health_snapshot WHERE availability_30d < 0.88 ORDER BY availability_30d"
+  - id: b20
+    persona: executive
+    question: "What is the total maintenance cost (parts plus labour) per pit?"
+    sql: "SELECT pit_id, SUM(parts_cost_usd + labor_cost_usd) AS maintenance_cost_usd FROM fe_bar_cordillera.gold.downtime_cost_by_site GROUP BY pit_id ORDER BY maintenance_cost_usd DESC"

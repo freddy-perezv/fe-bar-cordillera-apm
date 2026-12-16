@@ -1,0 +1,46 @@
+name: validate
+on:
+  push:
+  pull_request:
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q tests
+
+  app-checks:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx vitest run
+
+  bundle-validate:
+    runs-on: ubuntu-latest
+    # Needs workspace credentials: set DATABRICKS_HOST + DATABRICKS_CLIENT_ID/SECRET (service principal, OAuth M2M)
+    # as repository secrets. Without them the step is skipped (forks / public CI) - never uses PATs.
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - name: bundle validate (offline schema check always; workspace validation when credentials exist)
+        run: |
+          databricks bundle schema > /dev/null
+          if [ -n "$DATABRICKS_CLIENT_ID" ]; then
+            databricks bundle validate --strict -t ci
+          else
+            echo "No workspace credentials configured - skipping workspace-bound validation (see README > CI)."
+          fi

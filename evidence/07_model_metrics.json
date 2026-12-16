@@ -1,0 +1,243 @@
+{
+  "training_run": {
+    "bounds": {
+      "train_end": "2026-10-06 00:00:00",
+      "val_start": "2026-10-09 00:00:00",
+      "val_end": "2026-11-08 00:00:00",
+      "test_start": "2026-11-11 00:00:00"
+    },
+    "rows": {
+      "train": 147526,
+      "val": 40072,
+      "test": 45310
+    },
+    "positives": {
+      "train": 8367,
+      "val": 2491,
+      "test": 2964
+    },
+    "leakage": {
+      "tests": [
+        {
+          "test": "chronological_order",
+          "pass": true,
+          "train_max": "2026-10-05 23:00:00",
+          "val_min": "2026-10-09 00:00:00",
+          "test_min": "2026-11-11 00:00:00"
+        },
+        {
+          "test": "embargo_ge_label_horizon",
+          "gap_train_val_h": 73.0,
+          "gap_val_test_h": 73.0,
+          "required_h": 72,
+          "pass": true
+        },
+        {
+          "test": "no_row_overlap",
+          "pass": true
+        },
+        {
+          "test": "no_target_or_truth_columns_in_features",
+          "offending": [],
+          "pass": true
+        },
+        {
+          "test": "future_perturbation",
+          "cutoff": "2026-10-03 11:00:00",
+          "rows_checked": 7244,
+          "changed_columns": [],
+          "pass": true
+        },
+        {
+          "test": "label_definition",
+          "pass": true
+        }
+      ],
+      "all_pass": true
+    },
+    "versions": {
+      "lightgbm": {
+        "version": "5",
+        "run_id": "0ca8028c594f42959797cd3e9db37b5c",
+        "metrics": {
+          "val_pr_auc": 0.46456799211648336,
+          "test_pr_auc": 0.5456110489668564,
+          "alert_threshold": 0.3736705424203459,
+          "val_precision_at_thr": 0.8005050505050505,
+          "val_recall_at_thr": 0.3817743877960658,
+          "test_precision_at_thr": 0.818516247700797,
+          "test_recall_at_thr": 0.45040485829959515,
+          "test_recall_at_80_precision": 0.47031039136302294,
+          "test_precision_at_oracle_thr": 0.8002296211251435,
+          "test_event_recall": 0.8809523809523809,
+          "test_actionable_event_recall_24h": 0.6428571428571429,
+          "test_median_lead_time_hours": 38.88361111111111,
+          "test_false_alarm_rate_per_truck_week": 0.1306376360808709,
+          "test_events_evaluated": 42,
+          "test_events_detected": 37,
+          "test_alert_episodes": 78,
+          "test_false_alarm_episodes": 38
+        }
+      },
+      "logistic_regression": {
+        "version": "6",
+        "run_id": "4d218a15a2504e68a0b9c7a31c00e7c6",
+        "metrics": {
+          "val_pr_auc": 0.4301992945791012,
+          "test_pr_auc": 0.5238591370429795,
+          "alert_threshold": 0.9542125462252946,
+          "val_precision_at_thr": 0.8008130081300813,
+          "val_recall_at_thr": 0.23725411481332798,
+          "test_precision_at_thr": 0.8309352517985612,
+          "test_recall_at_thr": 0.3117408906882591,
+          "test_recall_at_80_precision": 0.3647098515519568,
+          "test_precision_at_oracle_thr": 0.8001480384900074,
+          "test_event_recall": 0.8809523809523809,
+          "test_actionable_event_recall_24h": 0.4523809523809524,
+          "test_median_lead_time_hours": 24.38361111111111,
+          "test_false_alarm_rate_per_truck_week": 0.12719980355242694,
+          "test_events_evaluated": 42,
+          "test_events_detected": 37,
+          "test_alert_episodes": 76,
+          "test_false_alarm_episodes": 37
+        }
+      }
+    },
+    "challenger": "lightgbm",
+    "top_features": [
+      {
+        "feature": "vibration_mean_7d",
+        "mean_abs_shap": 0.10305408794091629
+      },
+      {
+        "feature": "hours_since_pm",
+        "mean_abs_shap": 0.09832266372258512
+      },
+      {
+        "feature": "brake_temp_mean_7d",
+        "mean_abs_shap": 0.06556242728017736
+      },
+      {
+        "feature": "hours_since_corrective",
+        "mean_abs_shap": 0.06420602121593945
+      },
+      {
+        "feature": "vibration_z_6h",
+        "mean_abs_shap": 0.057347327078654455
+      },
+      {
+        "feature": "hyd_press_mean_7d",
+        "mean_abs_shap": 0.052815810220251995
+      },
+      {
+        "feature": "vibration_dev_24h_vs_7d",
+        "mean_abs_shap": 0.051773113105832554
+      },
+      {
+        "feature": "coolant_dev_24h_vs_7d",
+        "mean_abs_shap": 0.04517275934995641
+      },
+      {
+        "feature": "coolant_mean_7d",
+        "mean_abs_shap": 0.04442762238332058
+      },
+      {
+        "feature": "trans_temp_mean_7d",
+        "mean_abs_shap": 0.04418761363771515
+      }
+    ],
+    "lib_versions": {
+      "lightgbm": "4.6.0",
+      "sklearn": "1.6.1",
+      "mlflow": "3.18.1"
+    }
+  },
+  "champion_challenger_decision": {
+    "challenger": {
+      "version": "5",
+      "test_pr_auc": 0.545603155367635,
+      "test_recall_at_80p": 0.47031039136302294
+    },
+    "baseline": {
+      "version": "6",
+      "test_pr_auc": 0.5238084579574305,
+      "test_recall_at_80p": 0.3647098515519568
+    },
+    "previous_champion": {
+      "version": "3",
+      "test_pr_auc": 0.545603155367635,
+      "test_recall_at_80p": 0.47031039136302294
+    },
+    "beats_baseline": true,
+    "beats_champion": false,
+    "promoted": false,
+    "champion_version": "3",
+    "endpoint": "apm-failure-risk",
+    "endpoint_action": "unchanged (serving v3)"
+  },
+  "champion_summary_current_test_window": [
+    {
+      "model_name": "fe_bar_cordillera.ml.truck_failure_risk",
+      "champion_version": "3",
+      "model_kind": "lightgbm",
+      "alert_threshold": "0.3736705424203459",
+      "data_cutoff": "2026-12-14 23:00:00",
+      "test_pr_auc": "0.545603155367635",
+      "val_pr_auc": "0.46456799211648336",
+      "test_recall_at_80_precision": "0.47031039136302294",
+      "test_precision_at_threshold": "0.818516247700797",
+      "test_recall_at_threshold": "0.45040485829959515",
+      "event_recall": "0.8809523809523809",
+      "actionable_event_recall_24h": "0.6428571428571429",
+      "median_lead_time_hours": "38.88361111111111",
+      "false_alarm_rate_per_truck_week": "0.1306376360808709",
+      "test_events_evaluated": "42",
+      "mlflow_run_id": "24151b2e4df74c73995cd9f0fad56bfd",
+      "label": "champion metrics on held-out synthetic test window (recomputed at scoring time)"
+    }
+  ],
+  "serving_sample": {
+    "endpoint": "apm-failure-risk",
+    "latency_ms": 505,
+    "request": {
+      "dataframe_records": [
+        {
+          "coolant_mean_1h": 89.71666666666665,
+          "coolant_mean_6h": 90.07861111111112,
+          "coolant_mean_24h": 85.3548263888889,
+          "coolant_mean_7d": 83.96778338220919,
+          "coolant_slope_24h": 0.4146452898532152,
+          "coolant_slope_72h": 0.05133991735831696,
+          "coolant_z_24h": 0.8632622100313914,
+          "coolant_z_6h": 3.487860795743785
+        }
+      ],
+      "note": "58 features sent; first 8 shown"
+    },
+    "response": [
+      {
+        "risk_score": 0.57596,
+        "risk_band": "high",
+        "driver_1": "coolant_z_6h",
+        "driver_1_shap": 1.0293,
+        "driver_1_value": 3.488,
+        "driver_2": "coolant_dev_24h_vs_7d",
+        "driver_2_shap": 0.7171,
+        "driver_2_value": 1.387,
+        "driver_3": "hours_since_pm",
+        "driver_3_shap": 0.2487,
+        "driver_3_value": 406.461,
+        "likely_failure_mode": "cooling_degradation",
+        "model_kind": "lightgbm"
+      }
+    ],
+    "served_entities": [
+      {
+        "entity": "fe_bar_cordillera.ml.truck_failure_risk",
+        "version": "3",
+        "scale_to_zero": true
+      }
+    ],
+    "state": "EndpointStateReady.READY"
+  }
+}

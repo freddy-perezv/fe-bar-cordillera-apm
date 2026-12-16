@@ -1,0 +1,41 @@
+# Databricks App (AppKit: React + Node). Runs as its own service principal; every resource is granted
+# least-privilege to that SP. Source: app/ (built on the platform with npm).
+resources:
+  apps:
+    control_tower:
+      name: ${var.app_name}
+      description: "Cordillera Minerals APM Control Tower - fleet risk ranking, what-if, copilot, Genie, governance (synthetic data)"
+      source_code_path: ../app
+      lifecycle:
+        started: true
+      user_api_scopes:
+        - dashboards.genie
+        - serving.serving-endpoints
+      resources:
+        - name: vector-search-index
+          uc_securable:
+            securable_full_name: ${var.catalog}.gold.maintenance_knowledge_index
+            securable_type: TABLE
+            permission: SELECT
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${resources.sql_warehouses.cordillera_apm_wh.id}
+            permission: CAN_USE
+        - name: genie-space
+          genie_space:
+            name: Cordillera APM Genie Agent
+            space_id: ${resources.genie_spaces.cordillera_apm_genie_agent.id}
+            permission: CAN_RUN
+        - name: postgres
+          postgres:
+            branch: ${resources.postgres_projects.cordillera_ops.name}/branches/production
+            database: ${resources.postgres_databases.cordillera_ops_db.name}
+            permission: CAN_CONNECT_AND_CREATE
+        - name: serving-endpoint
+          serving_endpoint:
+            name: ${var.llm_endpoint}
+            permission: CAN_QUERY
+        - name: risk-endpoint
+          serving_endpoint:
+            name: ${var.serving_endpoint}
+            permission: CAN_QUERY

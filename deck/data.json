@@ -1,0 +1,860 @@
+{
+ "fleet_30d": {
+  "a": "0.9152416203703704",
+  "u": "2465.5649999999996",
+  "mf": "40",
+  "mtbf": "848.458450",
+  "t": "1.191374050000002E7"
+ },
+ "full_period": {
+  "a": "0.9218529128086418",
+  "u": "13441.367999999999",
+  "p": "6814.527000000003",
+  "mf": "200",
+  "mtbf": "1025.262695",
+  "n": "60"
+ },
+ "by_pit": [
+  {
+   "pit": "PIT_ESTE",
+   "a": "0.9209926649305559",
+   "mtbf": "958.915333"
+  },
+  {
+   "pit": "PIT_NORTE",
+   "a": "0.9210671778549374",
+   "mtbf": "1064.305455"
+  },
+  {
+   "pit": "PIT_SUR",
+   "a": "0.9234839930555552",
+   "mtbf": "1037.012803"
+  }
+ ],
+ "cost_month": [
+  {
+   "m": "2026-06-01",
+   "dc": "3110436.0",
+   "tc": "3962537.0",
+   "mttr": "17.65142857142857",
+   "mf": "7"
+  },
+  {
+   "m": "2026-07-01",
+   "dc": "7620096.0",
+   "tc": "9783328.0",
+   "mttr": "26.42787878787879",
+   "mf": "33"
+  },
+  {
+   "m": "2026-08-01",
+   "dc": "8392906.0",
+   "tc": "1.076454E7",
+   "mttr": "26.288108108108105",
+   "mf": "37"
+  },
+  {
+   "m": "2026-09-01",
+   "dc": "7830858.0",
+   "tc": "1.0203201E7",
+   "mttr": "23.235833333333332",
+   "mf": "36"
+  },
+  {
+   "m": "2026-10-01",
+   "dc": "8220794.0",
+   "tc": "1.0332441E7",
+   "mttr": "25.9546875",
+   "mf": "32"
+  },
+  {
+   "m": "2026-11-01",
+   "dc": "7741868.0",
+   "tc": "9989795.0",
+   "mttr": "26.01861111111111",
+   "mf": "36"
+  },
+  {
+   "m": "2026-12-01",
+   "dc": "4127833.0",
+   "tc": "5267135.0",
+   "mttr": "22.179999999999996",
+   "mf": "19"
+  }
+ ],
+ "pm": {
+  "c": "0.7744034707158352"
+ },
+ "pm_8w": {
+  "c": "0.8287671232876712"
+ },
+ "weekly": [
+  {
+   "wk": "2026-06-15T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.924998046875"
+  },
+  {
+   "wk": "2026-06-15T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9493880208333333"
+  },
+  {
+   "wk": "2026-06-15T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.945163020833333"
+  },
+  {
+   "wk": "2026-06-22T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9140394345238094"
+  },
+  {
+   "wk": "2026-06-22T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9128998015873014"
+  },
+  {
+   "wk": "2026-06-22T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9424369047619046"
+  },
+  {
+   "wk": "2026-06-29T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9184412202380953"
+  },
+  {
+   "wk": "2026-06-29T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9207750496031746"
+  },
+  {
+   "wk": "2026-06-29T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9333770833333331"
+  },
+  {
+   "wk": "2026-07-06T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9403255208333334"
+  },
+  {
+   "wk": "2026-07-06T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9284801587301588"
+  },
+  {
+   "wk": "2026-07-06T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9162095238095238"
+  },
+  {
+   "wk": "2026-07-13T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9259568452380953"
+  },
+  {
+   "wk": "2026-07-13T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9311882440476191"
+  },
+  {
+   "wk": "2026-07-13T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9382419642857144"
+  },
+  {
+   "wk": "2026-07-20T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.8844821428571428"
+  },
+  {
+   "wk": "2026-07-20T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9124769345238097"
+  },
+  {
+   "wk": "2026-07-20T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.949127380952381"
+  },
+  {
+   "wk": "2026-07-27T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.915481398809524"
+  },
+  {
+   "wk": "2026-07-27T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9173028273809521"
+  },
+  {
+   "wk": "2026-07-27T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9223904761904763"
+  },
+  {
+   "wk": "2026-08-03T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.902005580357143"
+  },
+  {
+   "wk": "2026-08-03T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.918794146825397"
+  },
+  {
+   "wk": "2026-08-03T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9215386904761907"
+  },
+  {
+   "wk": "2026-08-10T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9509267113095236"
+  },
+  {
+   "wk": "2026-08-10T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9185597718253973"
+  },
+  {
+   "wk": "2026-08-10T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9328071428571428"
+  },
+  {
+   "wk": "2026-08-17T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.8983221726190477"
+  },
+  {
+   "wk": "2026-08-17T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9108514384920636"
+  },
+  {
+   "wk": "2026-08-17T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9163125000000001"
+  },
+  {
+   "wk": "2026-08-24T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9084650297619047"
+  },
+  {
+   "wk": "2026-08-24T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9325729166666665"
+  },
+  {
+   "wk": "2026-08-24T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9340345238095239"
+  },
+  {
+   "wk": "2026-08-31T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9269795386904763"
+  },
+  {
+   "wk": "2026-08-31T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9187834821428572"
+  },
+  {
+   "wk": "2026-08-31T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.933397023809524"
+  },
+  {
+   "wk": "2026-09-07T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9306588541666666"
+  },
+  {
+   "wk": "2026-09-07T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9063380456349206"
+  },
+  {
+   "wk": "2026-09-07T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.874641369047619"
+  },
+  {
+   "wk": "2026-09-14T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9044207589285714"
+  },
+  {
+   "wk": "2026-09-14T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9362410714285713"
+  },
+  {
+   "wk": "2026-09-14T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9278529761904761"
+  },
+  {
+   "wk": "2026-09-21T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9136904761904762"
+  },
+  {
+   "wk": "2026-09-21T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.931609375"
+  },
+  {
+   "wk": "2026-09-21T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9478366071428571"
+  },
+  {
+   "wk": "2026-09-28T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9401380208333331"
+  },
+  {
+   "wk": "2026-09-28T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9239618055555557"
+  },
+  {
+   "wk": "2026-09-28T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9168136904761902"
+  },
+  {
+   "wk": "2026-10-05T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9342570684523811"
+  },
+  {
+   "wk": "2026-10-05T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9296989087301589"
+  },
+  {
+   "wk": "2026-10-05T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9192997023809525"
+  },
+  {
+   "wk": "2026-10-12T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9269668898809522"
+  },
+  {
+   "wk": "2026-10-12T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9304776785714287"
+  },
+  {
+   "wk": "2026-10-12T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9068767857142856"
+  },
+  {
+   "wk": "2026-10-19T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.939053943452381"
+  },
+  {
+   "wk": "2026-10-19T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.8851183035714285"
+  },
+  {
+   "wk": "2026-10-19T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9230999999999998"
+  },
+  {
+   "wk": "2026-10-26T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.8968177083333332"
+  },
+  {
+   "wk": "2026-10-26T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9196904761904763"
+  },
+  {
+   "wk": "2026-10-26T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9254142857142855"
+  },
+  {
+   "wk": "2026-11-02T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9150718005952382"
+  },
+  {
+   "wk": "2026-11-02T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9489776785714286"
+  },
+  {
+   "wk": "2026-11-02T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9155800595238094"
+  },
+  {
+   "wk": "2026-11-09T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9414639136904762"
+  },
+  {
+   "wk": "2026-11-09T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9201359126984127"
+  },
+  {
+   "wk": "2026-11-09T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9363601190476192"
+  },
+  {
+   "wk": "2026-11-16T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9183865327380951"
+  },
+  {
+   "wk": "2026-11-16T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9073196924603176"
+  },
+  {
+   "wk": "2026-11-16T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.8828327380952379"
+  },
+  {
+   "wk": "2026-11-23T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9322630208333335"
+  },
+  {
+   "wk": "2026-11-23T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9066455853174603"
+  },
+  {
+   "wk": "2026-11-23T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9399202380952383"
+  },
+  {
+   "wk": "2026-11-30T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9162395833333333"
+  },
+  {
+   "wk": "2026-11-30T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.9475897817460318"
+  },
+  {
+   "wk": "2026-11-30T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9000901785714284"
+  },
+  {
+   "wk": "2026-12-07T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9242473958333333"
+  },
+  {
+   "wk": "2026-12-07T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.8981242559523808"
+  },
+  {
+   "wk": "2026-12-07T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9129050595238097"
+  },
+  {
+   "wk": "2026-12-14T00:00:00.000Z",
+   "pit": "PIT_ESTE",
+   "a": "0.9449765625"
+  },
+  {
+   "wk": "2026-12-14T00:00:00.000Z",
+   "pit": "PIT_NORTE",
+   "a": "0.8922465277777777"
+  },
+  {
+   "wk": "2026-12-14T00:00:00.000Z",
+   "pit": "PIT_SUR",
+   "a": "0.9606875"
+  }
+ ],
+ "model": {
+  "model_name": "fe_bar_cordillera.ml.truck_failure_risk",
+  "champion_version": "3",
+  "model_kind": "lightgbm",
+  "alert_threshold": "0.3736705424203459",
+  "data_cutoff": "2026-12-14 23:00:00",
+  "test_pr_auc": "0.545603155367635",
+  "val_pr_auc": "0.46456799211648336",
+  "test_recall_at_80_precision": "0.47031039136302294",
+  "test_precision_at_threshold": "0.818516247700797",
+  "test_recall_at_threshold": "0.45040485829959515",
+  "event_recall": "0.8809523809523809",
+  "actionable_event_recall_24h": "0.6428571428571429",
+  "median_lead_time_hours": "38.88361111111111",
+  "false_alarm_rate_per_truck_week": "0.1306376360808709",
+  "test_events_evaluated": "42",
+  "mlflow_run_id": "24151b2e4df74c73995cd9f0fad56bfd",
+  "label": "champion metrics on held-out synthetic test window (recomputed at scoring time)"
+ },
+ "today": {
+  "alerts": "4",
+  "watch": "1",
+  "usd": "70690.0",
+  "d": "2026-12-14"
+ },
+ "top5": [
+  {
+   "priority_rank": "1",
+   "truck_id": "T010",
+   "pit_id": "PIT_NORTE",
+   "risk_score": "0.56732",
+   "likely_failure_mode": "transmission_wear",
+   "usd_avoided_if_actioned": "30098.0"
+  },
+  {
+   "priority_rank": "2",
+   "truck_id": "T019",
+   "pit_id": "PIT_NORTE",
+   "risk_score": "0.56138",
+   "likely_failure_mode": "hydraulic_leak",
+   "usd_avoided_if_actioned": "14647.0"
+  },
+  {
+   "priority_rank": "3",
+   "truck_id": "T036",
+   "pit_id": "PIT_SUR",
+   "risk_score": "0.52739",
+   "likely_failure_mode": "hydraulic_leak",
+   "usd_avoided_if_actioned": "13724.0"
+  },
+  {
+   "priority_rank": "4",
+   "truck_id": "T023",
+   "pit_id": "PIT_NORTE",
+   "risk_score": "0.57596",
+   "likely_failure_mode": "cooling_degradation",
+   "usd_avoided_if_actioned": "12221.0"
+  },
+  {
+   "priority_rank": "5",
+   "truck_id": "T057",
+   "pit_id": "PIT_ESTE",
+   "risk_score": "0.19215",
+   "likely_failure_mode": "transmission_wear",
+   "usd_avoided_if_actioned": "9797.0"
+  }
+ ],
+ "importance": [
+  {
+   "feature": "vibration_mean_7d",
+   "mean_abs_shap": "0.10305408794091629"
+  },
+  {
+   "feature": "hours_since_pm",
+   "mean_abs_shap": "0.09832266372258512"
+  },
+  {
+   "feature": "brake_temp_mean_7d",
+   "mean_abs_shap": "0.06556242728017736"
+  },
+  {
+   "feature": "hours_since_corrective",
+   "mean_abs_shap": "0.06420602121593945"
+  },
+  {
+   "feature": "vibration_z_6h",
+   "mean_abs_shap": "0.057347327078654455"
+  },
+  {
+   "feature": "hyd_press_mean_7d",
+   "mean_abs_shap": "0.052815810220251995"
+  },
+  {
+   "feature": "vibration_dev_24h_vs_7d",
+   "mean_abs_shap": "0.051773113105832554"
+  },
+  {
+   "feature": "coolant_dev_24h_vs_7d",
+   "mean_abs_shap": "0.04517275934995641"
+  }
+ ],
+ "quarantine": {
+  "q": "4939",
+  "b": "2878001",
+  "s": "2861589"
+ },
+ "gov_tax": [
+  {
+   "category": "serving_and_search",
+   "share_of_total": "1.0"
+  },
+  {
+   "category": "GOVERNANCE_TAX",
+   "share_of_total": "0.0"
+  },
+  {
+   "category": "proxy:governance_tasks",
+   "share_of_total": "0.13341652183705652"
+  },
+  {
+   "category": "proxy:quarantine_flow",
+   "share_of_total": "0.022652252344338007"
+  },
+  {
+   "category": "proxy:product_tasks",
+   "share_of_total": "0.5535340158178003"
+  },
+  {
+   "category": "proxy:pipeline_flows",
+   "share_of_total": "0.29039721000080526"
+  },
+  {
+   "category": "GOVERNANCE_TAX_PROXY",
+   "share_of_total": "0.15606877418139453"
+  }
+ ],
+ "psi": [
+  {
+   "month": "2026-06",
+   "psi_risk_score": "0.11343078972465681",
+   "status": "moderate_drift"
+  },
+  {
+   "month": "2026-07",
+   "psi_risk_score": "0.0",
+   "status": "stable"
+  },
+  {
+   "month": "2026-08",
+   "psi_risk_score": "0.0066789286502426885",
+   "status": "stable"
+  },
+  {
+   "month": "2026-09",
+   "psi_risk_score": "0.010099818789509296",
+   "status": "stable"
+  },
+  {
+   "month": "2026-10",
+   "psi_risk_score": "0.03890156695445568",
+   "status": "stable"
+  },
+  {
+   "month": "2026-11",
+   "psi_risk_score": "0.0436753971933676",
+   "status": "stable"
+  },
+  {
+   "month": "2026-12",
+   "psi_risk_score": "0.06505185043517861",
+   "status": "stable"
+  }
+ ],
+ "whatif_baseline": {
+  "trucks": 60,
+  "major_failures_per_month": 34.8,
+  "hours_per_major_failure": 25.003969849246207,
+  "minor_unplanned_hours_per_month": 1404.4818492462318,
+  "pm_duration_hours": 14.0,
+  "pm_slip_days": 1.700769,
+  "baseline_interval_days": 21.0,
+  "cost_per_hour_usd": 3500.0,
+  "major_wo_cost_usd": 26000.0,
+  "pm_wo_cost_usd": 4200.0,
+  "planned_cost_multiplier": 0.45,
+  "planned_hours_multiplier": 0.5,
+  "inspection_cost_usd": 600.0,
+  "event_recall": 0.6428571428571429,
+  "false_alarms_per_truck_week": 0.1306376360808709
+ },
+ "scenarios": {
+  "status_quo": {
+   "inputs": {
+    "pm_interval_days": 21,
+    "alert_action_rate": 0.0,
+    "availability_target": 0.93
+   },
+   "baseline": {
+    "expected_major_failures_per_month": 34.8,
+    "failures_avoided_per_month": 0.0,
+    "pm_services_per_month": 80.39375229975688,
+    "physical_availability": 0.922371403374507,
+    "unplanned_down_hours_per_month": 2274.62,
+    "planned_down_hours_per_month": 1125.5125321965963,
+    "total_cost_per_month_usd": 13142917.622347066,
+    "alerts_actioned_per_month": 0.0
+   },
+   "scenario": {
+    "expected_major_failures_per_month": 34.8,
+    "failures_avoided_per_month": 0.0,
+    "pm_services_per_month": 80.39375229975688,
+    "physical_availability": 0.922371403374507,
+    "unplanned_down_hours_per_month": 2274.62,
+    "planned_down_hours_per_month": 1125.5125321965963,
+    "total_cost_per_month_usd": 13142917.622347066,
+    "alerts_actioned_per_month": 0.0
+   },
+   "delta_availability_pts": 0.0,
+   "failures_avoided_vs_baseline_per_month": 0.0,
+   "usd_impact_per_month": 0.0,
+   "usd_impact_per_year": 0.0,
+   "availability_gap_pts": 0.7628596625493089,
+   "meets_target": false,
+   "label": "simulated, to be validated in pilot with customer baseline"
+  },
+  "model_50": {
+   "inputs": {
+    "pm_interval_days": 21,
+    "alert_action_rate": 0.5,
+    "availability_target": 0.93
+   },
+   "baseline": {
+    "expected_major_failures_per_month": 34.8,
+    "failures_avoided_per_month": 0.0,
+    "pm_services_per_month": 80.39375229975688,
+    "physical_availability": 0.922371403374507,
+    "unplanned_down_hours_per_month": 2274.62,
+    "planned_down_hours_per_month": 1125.5125321965963,
+    "total_cost_per_month_usd": 13142917.622347066,
+    "alerts_actioned_per_month": 0.0
+   },
+   "scenario": {
+    "expected_major_failures_per_month": 34.8,
+    "failures_avoided_per_month": 11.185714285714285,
+    "pm_services_per_month": 80.39375229975688,
+    "physical_availability": 0.9255641803464508,
+    "unplanned_down_hours_per_month": 1994.9327372577172,
+    "planned_down_hours_per_month": 1265.3561635677377,
+    "total_cost_per_month_usd": 12510438.356227253,
+    "alerts_actioned_per_month": 28.215263274827812
+   },
+   "delta_availability_pts": 0.3192776971943867,
+   "failures_avoided_vs_baseline_per_month": 11.185714285714285,
+   "usd_impact_per_month": 632479.2661198135,
+   "usd_impact_per_year": 7589751.193437763,
+   "availability_gap_pts": 0.4435819653549222,
+   "meets_target": false,
+   "label": "simulated, to be validated in pilot with customer baseline"
+  },
+  "model_70": {
+   "inputs": {
+    "pm_interval_days": 21,
+    "alert_action_rate": 0.7,
+    "availability_target": 0.93
+   },
+   "baseline": {
+    "expected_major_failures_per_month": 34.8,
+    "failures_avoided_per_month": 0.0,
+    "pm_services_per_month": 80.39375229975688,
+    "physical_availability": 0.922371403374507,
+    "unplanned_down_hours_per_month": 2274.62,
+    "planned_down_hours_per_month": 1125.5125321965963,
+    "total_cost_per_month_usd": 13142917.622347066,
+    "alerts_actioned_per_month": 0.0
+   },
+   "scenario": {
+    "expected_major_failures_per_month": 34.8,
+    "failures_avoided_per_month": 15.659999999999998,
+    "pm_services_per_month": 80.39375229975688,
+    "physical_availability": 0.9268412911352284,
+    "unplanned_down_hours_per_month": 1883.0578321608043,
+    "planned_down_hours_per_month": 1321.2936161161942,
+    "total_cost_per_month_usd": 12257446.64977933,
+    "alerts_actioned_per_month": 39.501368584758936
+   },
+   "delta_availability_pts": 0.4469887760721436,
+   "failures_avoided_vs_baseline_per_month": 15.659999999999998,
+   "usd_impact_per_month": 885470.9725677371,
+   "usd_impact_per_year": 10625651.670812845,
+   "availability_gap_pts": 0.3158708864771653,
+   "meets_target": false,
+   "label": "simulated, to be validated in pilot with customer baseline"
+  },
+  "pm_17_model_70": {
+   "inputs": {
+    "pm_interval_days": 17,
+    "alert_action_rate": 0.7,
+    "availability_target": 0.93
+   },
+   "baseline": {
+    "expected_major_failures_per_month": 34.8,
+    "failures_avoided_per_month": 0.0,
+    "pm_services_per_month": 80.39375229975688,
+    "physical_availability": 0.922371403374507,
+    "unplanned_down_hours_per_month": 2274.62,
+    "planned_down_hours_per_month": 1125.5125321965963,
+    "total_cost_per_month_usd": 13142917.622347066,
+    "alerts_actioned_per_month": 0.0
+   },
+   "scenario": {
+    "expected_major_failures_per_month": 32.14071931900912,
+    "failures_avoided_per_month": 14.463323693554106,
+    "pm_services_per_month": 97.58956971234711,
+    "physical_availability": 0.9225214349947963,
+    "unplanned_down_hours_per_month": 1846.4869164783058,
+    "planned_down_hours_per_month": 1547.074230749617,
+    "total_cost_per_month_usd": 12939156.19693299,
+    "alerts_actioned_per_month": 38.30469227831304
+   },
+   "delta_availability_pts": 0.015003162028937034,
+   "failures_avoided_vs_baseline_per_month": 17.12260437454498,
+   "usd_impact_per_month": 203761.42541407607,
+   "usd_impact_per_year": 2445137.104968913,
+   "availability_gap_pts": 0.7478565005203719,
+   "meets_target": false,
+   "label": "simulated, to be validated in pilot with customer baseline"
+  },
+  "pm_25_model_70": {
+   "inputs": {
+    "pm_interval_days": 25,
+    "alert_action_rate": 0.7,
+    "availability_target": 0.93
+   },
+   "baseline": {
+    "expected_major_failures_per_month": 34.8,
+    "failures_avoided_per_month": 0.0,
+    "pm_services_per_month": 80.39375229975688,
+    "physical_availability": 0.922371403374507,
+    "unplanned_down_hours_per_month": 2274.62,
+    "planned_down_hours_per_month": 1125.5125321965963,
+    "total_cost_per_month_usd": 13142917.622347066,
+    "alerts_actioned_per_month": 0.0
+   },
+   "scenario": {
+    "expected_major_failures_per_month": 38.20166817775519,
+    "failures_avoided_per_month": 17.190750679989836,
+    "pm_services_per_month": 68.3500913400659,
+    "physical_availability": 0.9291858908340076,
+    "unplanned_down_hours_per_month": 1929.8381968653562,
+    "planned_down_hours_per_month": 1171.81978460511,
+    "total_cost_per_month_usd": 11914908.228231538,
+    "alerts_actioned_per_month": 41.03211926474877
+   },
+   "delta_availability_pts": 0.681448745950064,
+   "failures_avoided_vs_baseline_per_month": 13.789082502234645,
+   "usd_impact_per_month": 1228009.394115528,
+   "usd_impact_per_year": 14736112.729386337,
+   "availability_gap_pts": 0.08141091659924493,
+   "meets_target": false,
+   "label": "simulated, to be validated in pilot with customer baseline"
+  }
+ }
+}

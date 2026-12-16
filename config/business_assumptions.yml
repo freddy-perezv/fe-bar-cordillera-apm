@@ -1,0 +1,64 @@
+# Cordillera Minerals APM - business assumptions
+# --------------------------------------------------------------------------
+# EVERY number in this file is an ASSUMPTION for a fictional customer.
+# All impact figures derived from it are "simulated, to be validated in pilot
+# with customer baseline." Replace with customer baseline in week 1 of the pilot.
+# --------------------------------------------------------------------------
+meta:
+  customer: Cordillera Minerals (fictional)
+  currency: USD
+  label: "simulated, to be validated in pilot with customer baseline"
+  version: 1
+
+fleet:
+  haul_trucks: 60                 # assumption: ultra-class rigid haul trucks (~240 t nominal payload)
+  nominal_payload_t: 240          # assumption
+  shovels: 4
+  primary_crushers: 2
+  pits: [PIT_NORTE, PIT_SUR, PIT_ESTE]
+  trucks_per_pit: {PIT_NORTE: 24, PIT_SUR: 20, PIT_ESTE: 16}
+  calendar_hours_per_day: 24
+
+downtime:
+  # assumption: lost margin on ore not delivered to the crusher when a truck is unavailable
+  # (fleet is the bottleneck), net of fuel/tyre savings while parked.
+  cost_per_hour_unplanned_usd: 3500
+  tons_per_truck_operating_hour: 650   # assumption: material moved per operating hour
+
+work_order_cost_usd:            # assumption: average parts + external services per WO type
+  preventive: 4200
+  inspection: 350
+  corrective_minor: 1800
+  corrective_major: 26000
+
+labor:
+  cost_per_labor_hour_usd: 95   # assumption: fully loaded maintenance technician rate
+
+repair_hours_by_failure_mode:    # assumption: mean wrench time for unplanned failure (lognormal in simulation)
+  hydraulic_leak: 14
+  cooling_degradation: 10
+  transmission_wear: 36
+  brake_fade: 12
+
+planned_maintenance:
+  # assumption: when a failure is caught early and repaired as a planned job,
+  # the repair takes this fraction of the unplanned cost/hours (no secondary damage,
+  # parts staged, crew scheduled).
+  planned_cost_multiplier: 0.45
+  planned_hours_multiplier: 0.50
+  pm_interval_days: 21          # assumption: ~500 engine-hour PM service
+  pm_duration_hours: 14        # assumption: 500 h service incl. wash, inspection, waiting for bay
+  pm_on_time_window_hours: 72   # PM counts as compliant if executed within due +/- 72 h
+
+model_policy:
+  prediction_horizon_hours: 72
+  alert_precision_target: 0.80  # operating point for planner alerts
+  inspection_cost_per_alert_usd: 600   # assumption: technician inspection triggered by an alert
+  capture_rate_of_true_alerts: 0.70    # assumption: share of correctly-alerted failures planners convert to planned repairs
+
+simulation:
+  seed: 42
+  start_date: "2026-06-18"
+  days: 180
+  base_failure_rate_per_truck_per_day: 0.036    # ~1 major failure / truck / 28 days (calibrated so the 6-month window has ~200 events)
+  pm_overdue_hazard_slope_per_day: 0.06         # hazard multiplier grows 6 %/day after PM due

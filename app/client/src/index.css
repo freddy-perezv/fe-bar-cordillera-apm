@@ -1,0 +1,64 @@
+@import "@databricks/appkit-ui/styles.css";
+@import "@fontsource-variable/inter";
+
+/* Cordillera Minerals brand theme (see src/theme.ts). Light theme only: the control tower is used on
+   workshop tablets and office screens; tokens chosen for WCAG AA contrast. */
+:root {
+  --radius: 0.5rem;
+  --background: #e8f1f5;          /* Glacier */
+  --foreground: #0f2a3d;          /* Andes Navy */
+  --card: #ffffff;
+  --card-foreground: #0f2a3d;
+  --popover: #ffffff;
+  --popover-foreground: #0f2a3d;
+  --primary: #0f2a3d;
+  --primary-foreground: #ffffff;
+  --secondary: #dbe7ed;
+  --secondary-foreground: #0f2a3d;
+  --muted: #dbe7ed;
+  --muted-foreground: #5b6770;    /* Slate */
+  --accent: #f3e6da;              /* copper tint */
+  --accent-foreground: #0f2a3d;
+  --destructive: #b03a2e;
+  --destructive-foreground: #ffffff;
+  --success: #2e7d5b;
+  --success-foreground: #ffffff;
+  --warning: #c98a1b;
+  --warning-foreground: #0f2a3d;
+  --border: #c9d8e0;
+  --input: #c9d8e0;
+  --ring: #b87333;                /* Copper focus ring: visible keyboard focus */
+  --chart-1: #0f2a3d;
+  --chart-2: #b87333;
+  --chart-3: #3f7f9a;
+  --chart-4: #2e7d5b;
+  --chart-5: #c98a1b;
+}
+
+html,
+body {
+  font-family: "Inter Variable", Inter, "Segoe UI", system-ui, sans-serif;
+  font-feature-settings: "tnum" 1; /* tabular numbers for KPI tiles and tables */
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* visible focus for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #b87333;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  z-index: 50;
+  background: #0f2a3d;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+.skip-link:focus {
+  left: 24px;
+}

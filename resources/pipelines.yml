@@ -1,0 +1,27 @@
+resources:
+  pipelines:
+    pl_apm_medallion:
+      name: pl_apm_medallion
+      catalog: ${var.catalog}
+      schema: silver                # default schema; every dataset is published with a fully-qualified name
+      serverless: true
+      photon: true
+      channel: CURRENT
+      continuous: false
+      root_path: ../src/pipelines
+      libraries:
+        - glob:
+            include: ../src/pipelines/transformations/**
+      configuration:
+        cordillera.catalog: ${var.catalog}
+        cordillera.landing: ${var.landing_path}
+        cordillera.cost_per_hour_unplanned_usd: "3500"     # mirrors config/business_assumptions.yml (assumption)
+        cordillera.cost_per_labor_hour_usd: "95"
+        cordillera.pm_on_time_window_hours: "72"
+        spark.sql.session.timeZone: UTC
+      tags:
+        layer: medallion
+        workload: pipeline_core
+      notifications:
+        - email_recipients: [ "${var.notification_email}" ]
+          alerts: [ on-update-failure, on-update-fatal-failure, on-flow-failure ]

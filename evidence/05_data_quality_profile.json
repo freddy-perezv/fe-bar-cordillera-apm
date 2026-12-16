@@ -1,0 +1,500 @@
+{
+  "quality_gate_checks": [
+    {
+      "check": "silver_volume",
+      "value": 2861589,
+      "rule": "> 2,000,000 rows",
+      "pass": true
+    },
+    {
+      "check": "fleet_completeness",
+      "value": 60,
+      "rule": "60 trucks reporting",
+      "pass": true
+    },
+    {
+      "check": "quarantine_rate",
+      "value": 0.00172,
+      "rule": "< 2 %",
+      "pass": true
+    },
+    {
+      "check": "bronze_to_silver_propagation_lag_h",
+      "value": 0.0,
+      "rule": "<= 1 h",
+      "pass": true
+    },
+    {
+      "check": "gold_availability_rows",
+      "value": 10800,
+      "rule": "= trucks x days",
+      "pass": true
+    },
+    {
+      "check": "wo_referential_integrity",
+      "value": 0,
+      "rule": "0 orphan work orders",
+      "pass": true
+    },
+    {
+      "check": "health_snapshot_one_row_per_truck",
+      "value": 60,
+      "rule": "60 rows, 60 distinct",
+      "pass": true
+    },
+    {
+      "check": "pipeline_update_recency_h",
+      "value": 0.01,
+      "rule": "last successful update <= 26 h (daily SLA)",
+      "pass": true
+    },
+    {
+      "check": "max_expectation_drop_rate_telemetry",
+      "value": 0.000786,
+      "rule": "< 1 % per rule",
+      "pass": true
+    }
+  ],
+  "quarantine_by_rule": [
+    {
+      "rule": "hydraulic_in_range",
+      "rows": "2254"
+    },
+    {
+      "rule": "coolant_in_range",
+      "rows": "1233"
+    },
+    {
+      "rule": "payload_in_range",
+      "rows": "917"
+    },
+    {
+      "rule": "valid_truck_id",
+      "rows": "541"
+    }
+  ],
+  "lakehouse_monitors": {
+    "fe_bar_cordillera.silver.telemetry_clean": "refresh queued 921848973364287",
+    "fe_bar_cordillera.gold.fleet_availability_daily": "refresh queued 394963620041134",
+    "fe_bar_cordillera.gold.failure_risk_scores": "refresh queued 515025077663378"
+  },
+  "anomaly_detection": {
+    "silver": "already enabled",
+    "gold": "already enabled"
+  },
+  "sla_checks": [
+    {
+      "check": "freshness:bronze.telemetry_raw",
+      "value": "0.02",
+      "rule": "last write <= 26 h",
+      "pass": true,
+      "checked_at": "2026-12-16 04:46:00.407532+00:00"
+    },
+    {
+      "check": "freshness:silver.telemetry_clean",
+      "value": "0.02",
+      "rule": "last write <= 26 h",
+      "pass": true,
+      "checked_at": "2026-12-16 04:46:00.407532+00:00"
+    },
+    {
+      "check": "freshness:gold.fleet_availability_daily",
+      "value": "0.16",
+      "rule": "last write <= 26 h",
+      "pass": true,
+      "checked_at": "2026-12-16 04:46:00.407532+00:00"
+    },
+    {
+      "check": "freshness:gold.failure_risk_scores",
+      "value": "0.04",
+      "rule": "last write <= 26 h",
+      "pass": true,
+      "checked_at": "2026-12-16 04:46:00.407532+00:00"
+    },
+    {
+      "check": "freshness:gold.truck_health_snapshot",
+      "value": "0.15",
+      "rule": "last write <= 26 h",
+      "pass": true,
+      "checked_at": "2026-12-16 04:46:00.407532+00:00"
+    },
+    {
+      "check": "volume:silver.telemetry_clean_last_full_day",
+      "value": "15893 rows vs mean 15892 (0.0%)",
+      "rule": "within +/-20 % of trailing mean",
+      "pass": "True",
+      "checked_at": "2026-12-16 04:46:00.407532+00:00"
+    }
+  ],
+  "psi_monthly_risk_score": [
+    {
+      "month": "2026-06",
+      "baseline_month": "2026-07",
+      "n": 17546,
+      "psi_risk_score": 0.11343078972465681,
+      "mean_risk_score": 0.07043522626239598,
+      "psi_hyd_press_z_24h": 0.019166859818005977,
+      "psi_coolant_z_24h": 0.07550781710625504,
+      "psi_trans_temp_z_24h": 0.05182433834295017,
+      "psi_brake_temp_z_24h": 0.05765098030158628,
+      "psi_vibration_z_24h": 0.0281217520236337,
+      "status": "moderate_drift"
+    },
+    {
+      "month": "2026-07",
+      "baseline_month": "2026-07",
+      "n": 41644,
+      "psi_risk_score": 0.0,
+      "mean_risk_score": 0.08880084646047451,
+      "psi_hyd_press_z_24h": 0.0,
+      "psi_coolant_z_24h": 0.0,
+      "psi_trans_temp_z_24h": 0.0,
+      "psi_brake_temp_z_24h": 0.0,
+      "psi_vibration_z_24h": 0.0,
+      "status": "stable"
+    },
+    {
+      "month": "2026-08",
+      "baseline_month": "2026-07",
+      "n": 41482,
+      "psi_risk_score": 0.0066789286502426885,
+      "mean_risk_score": 0.09107029217491924,
+      "psi_hyd_press_z_24h": 0.012615326820162042,
+      "psi_coolant_z_24h": 0.006245923835468029,
+      "psi_trans_temp_z_24h": 0.006229455227413409,
+      "psi_brake_temp_z_24h": 0.005453811615405164,
+      "psi_vibration_z_24h": 0.009882014315156553,
+      "status": "stable"
+    },
+    {
+      "month": "2026-09",
+      "baseline_month": "2026-07",
+      "n": 40204,
+      "psi_risk_score": 0.010099818789509296,
+      "mean_risk_score": 0.09034153790667596,
+      "psi_hyd_press_z_24h": 0.01408725427641058,
+      "psi_coolant_z_24h": 0.002577444751646355,
+      "psi_trans_temp_z_24h": 0.008220954088627927,
+      "psi_brake_temp_z_24h": 0.0029444395807027676,
+      "psi_vibration_z_24h": 0.0074127533000234265,
+      "status": "stable"
+    },
+    {
+      "month": "2026-10",
+      "baseline_month": "2026-07",
+      "n": 41425,
+      "psi_risk_score": 0.03890156695445568,
+      "mean_risk_score": 0.08877388485214244,
+      "psi_hyd_press_z_24h": 0.0027814865677059414,
+      "psi_coolant_z_24h": 0.004757411868261299,
+      "psi_trans_temp_z_24h": 0.0014238975430646268,
+      "psi_brake_temp_z_24h": 0.005593633088182182,
+      "psi_vibration_z_24h": 0.001942381899874211,
+      "status": "stable"
+    },
+    {
+      "month": "2026-11",
+      "baseline_month": "2026-07",
+      "n": 40210,
+      "psi_risk_score": 0.0436753971933676,
+      "mean_risk_score": 0.09142028699328526,
+      "psi_hyd_press_z_24h": 0.016946367421864863,
+      "psi_coolant_z_24h": 0.0032401714546009285,
+      "psi_trans_temp_z_24h": 0.007402978995200583,
+      "psi_brake_temp_z_24h": 0.002274776499187751,
+      "psi_vibration_z_24h": 0.000991389411691477,
+      "status": "stable"
+    },
+    {
+      "month": "2026-12",
+      "baseline_month": "2026-07",
+      "n": 18631,
+      "psi_risk_score": 0.06505185043517861,
+      "mean_risk_score": 0.09423336965272933,
+      "psi_hyd_press_z_24h": 0.012506144984188975,
+      "psi_coolant_z_24h": 0.017216312044051198,
+      "psi_trans_temp_z_24h": 0.012721665607350836,
+      "psi_brake_temp_z_24h": 0.008575267474394131,
+      "psi_vibration_z_24h": 0.012652086688358809,
+      "status": "stable"
+    }
+  ],
+  "monitor_profile_metrics_sample": {
+    "fleet_availability_daily_profile_metrics": [
+      {
+        "column_name": "physical_availability",
+        "count": "10800",
+        "num_nulls": "0",
+        "avg": "0.9218525833333321",
+        "min": "0.0",
+        "max": "1.0",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": ":table",
+        "count": "10800",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": ":table",
+        "count": "10800",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": "physical_availability",
+        "count": "10800",
+        "num_nulls": "0",
+        "avg": "0.9218525833333321",
+        "min": "0.0",
+        "max": "1.0",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": ":table",
+        "count": "10800",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": "physical_availability",
+        "count": "10800",
+        "num_nulls": "0",
+        "avg": "0.9218525833333321",
+        "min": "0.0",
+        "max": "1.0",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": ":table",
+        "count": "10800",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": "physical_availability",
+        "count": "10800",
+        "num_nulls": "0",
+        "avg": "0.9218525833333321",
+        "min": "0.0",
+        "max": "1.0",
+        "percent_null": "0.0"
+      }
+    ],
+    "telemetry_clean_profile_metrics": [
+      {
+        "column_name": "engine_coolant_temp_c",
+        "count": "16023",
+        "num_nulls": "0",
+        "avg": "86.366959370904",
+        "min": "73.24",
+        "max": "101.56",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": ":table",
+        "count": "16023",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": "hydraulic_pressure_bar",
+        "count": "16023",
+        "num_nulls": "0",
+        "avg": "216.6661505336081",
+        "min": "174.0",
+        "max": "274.41",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": "engine_coolant_temp_c",
+        "count": "15893",
+        "num_nulls": "0",
+        "avg": "86.22233310262375",
+        "min": "74.22",
+        "max": "100.39",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": ":table",
+        "count": "15893",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": "hydraulic_pressure_bar",
+        "count": "15893",
+        "num_nulls": "0",
+        "avg": "216.57199773485246",
+        "min": "162.41",
+        "max": "267.32",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": ":table",
+        "count": "15760",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": "hydraulic_pressure_bar",
+        "count": "15760",
+        "num_nulls": "0",
+        "avg": "216.83596890863012",
+        "min": "177.34",
+        "max": "269.57",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": "engine_coolant_temp_c",
+        "count": "15760",
+        "num_nulls": "0",
+        "avg": "86.30245812182724",
+        "min": "70.59",
+        "max": "103.01",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": ":table",
+        "count": "15717",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": "engine_coolant_temp_c",
+        "count": "15717",
+        "num_nulls": "0",
+        "avg": "86.4768136412803",
+        "min": "73.84",
+        "max": "110.74",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": "hydraulic_pressure_bar",
+        "count": "15717",
+        "num_nulls": "0",
+        "avg": "217.432352866324",
+        "min": "183.33",
+        "max": "272.62",
+        "percent_null": "0.0"
+      }
+    ],
+    "failure_risk_scores_profile_metrics": [
+      {
+        "column_name": ":table",
+        "count": "60",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": "risk_score",
+        "count": "60",
+        "num_nulls": "0",
+        "avg": "0.103275",
+        "min": "0.0351",
+        "max": "0.57596",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": ":table",
+        "count": "420",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": "risk_score",
+        "count": "420",
+        "num_nulls": "0",
+        "avg": "0.10149490476190476",
+        "min": "0.03391",
+        "max": "0.57596",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": "risk_score",
+        "count": "419",
+        "num_nulls": "0",
+        "avg": "0.10410863961813842",
+        "min": "0.0338",
+        "max": "0.57596",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": ":table",
+        "count": "419",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": ":table",
+        "count": "419",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": "risk_score",
+        "count": "419",
+        "num_nulls": "0",
+        "avg": "0.08628918854415275",
+        "min": "0.03232",
+        "max": "0.57596",
+        "percent_null": "0.0"
+      },
+      {
+        "column_name": ":table",
+        "count": "416",
+        "num_nulls": null,
+        "avg": null,
+        "min": null,
+        "max": null,
+        "percent_null": null
+      },
+      {
+        "column_name": "risk_score",
+        "count": "416",
+        "num_nulls": "0",
+        "avg": "0.10562507211538466",
+        "min": "0.03384",
+        "max": "0.57596",
+        "percent_null": "0.0"
+      }
+    ]
+  }
+}

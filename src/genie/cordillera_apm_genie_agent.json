@@ -1,0 +1,403 @@
+{
+  "version": 2,
+  "config": {
+    "sample_questions": [
+      {
+        "id": "0e650798ea91d53ee902d6a1b61d9c27",
+        "question": [
+          "What is the PM compliance by pit over the last 8 weeks?"
+        ]
+      },
+      {
+        "id": "244d1902b1570006901129c12c04dcc0",
+        "question": [
+          "¿Cuál es el MTBF por rajo?"
+        ]
+      },
+      {
+        "id": "34ef340807916ff034d69d77615b2d1b",
+        "question": [
+          "Which trucks have their PM overdue by more than 3 days?"
+        ]
+      },
+      {
+        "id": "c90043cac55981672d11c995d92d3bcc",
+        "question": [
+          "Which 5 haul trucks have the highest failure risk today and why?"
+        ]
+      },
+      {
+        "id": "d21d3637bf4d2c032fb88d4dcab8230f",
+        "question": [
+          "How many USD could we avoid today if we act on all high-risk alerts?"
+        ]
+      },
+      {
+        "id": "e3a7c32e5fc08984f13ad6a7e086225f",
+        "question": [
+          "What was the fleet physical availability by pit last month?"
+        ]
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "identifier": "fe_bar_cordillera.gold.downtime_cost_by_site"
+      },
+      {
+        "identifier": "fe_bar_cordillera.gold.failure_risk_drivers"
+      },
+      {
+        "identifier": "fe_bar_cordillera.gold.failure_risk_scores"
+      },
+      {
+        "identifier": "fe_bar_cordillera.gold.fleet_availability_daily"
+      },
+      {
+        "identifier": "fe_bar_cordillera.gold.pm_compliance_weekly"
+      },
+      {
+        "identifier": "fe_bar_cordillera.gold.truck_health_snapshot"
+      }
+    ],
+    "metric_views": [
+      {
+        "identifier": "fe_bar_cordillera.gold.apm_downtime_cost"
+      },
+      {
+        "identifier": "fe_bar_cordillera.gold.apm_fleet_availability"
+      }
+    ]
+  },
+  "instructions": {
+    "text_instructions": [
+      {
+        "id": "5a0387c956018b64808a29555da5304f",
+        "content": [
+          "You answer questions for Cordillera Minerals (fictional open-pit copper mine) about haul-truck Asset Performance Management. All data is synthetic; all USD values are simulated assumptions to be validated in a pilot.\n",
+          "Vocabulary: haul truck = camión = CAEX = truck; pit = rajo = tajo (PIT_NORTE 'Pit Norte', PIT_SUR 'Pit Sur', PIT_ESTE 'Pit Este'); disponibilidad / DF = physical availability; utilización = utilization of availability; falla mayor = major failure; MTBF = mean time between failures; MTTR = mean time to repair; PM = preventive maintenance (mantenimiento preventivo).\n",
+          "Physical availability = SUM(available_hours) / SUM(calendar_hours) - never average daily percentages. Prefer the metric views apm_fleet_availability and apm_downtime_cost (use MEASURE()) or compute ratios as ratio of sums from gold tables.\n",
+          "MTBF = SUM(operating_hours) / SUM(major_failures). Unplanned downtime cost = unplanned_down_hours x USD 3,500/h (assumption).\n",
+          "'Today', 'current' or 'now' means the latest date in the data: use is_latest = true in failure_risk_scores / failure_risk_drivers, and gold.truck_health_snapshot for current status. The synthetic data ends on 2026-12-14; interpret 'last N days/weeks' relative to MAX(date) in the table, not current_date().\n",
+          "Risk bands: high = risk_score >= alert_threshold (alert = true); medium = at least half the threshold; low otherwise. Rank planner work by usd_avoided_if_actioned (priority_rank 1 = act first).\n",
+          "PM compliance = SUM(pm_on_time) / SUM(pm_due) (a PM is on time if executed within due +/- 72 h).\n",
+          "When the user writes in Spanish, answer in Spanish. Always show pit and truck ids as stored (e.g. PIT_NORTE, T028).\n"
+        ]
+      }
+    ],
+    "example_question_sqls": [
+      {
+        "id": "07a9c7a9c98b98764b595af5b9fbb56d",
+        "question": [
+          "Monthly unplanned downtime cost by pit"
+        ],
+        "sql": [
+          "SELECT `Month`, `Pit`, MEASURE(`Unplanned Downtime Cost USD`) AS cost_usd FROM fe_bar_cordillera.gold.apm_downtime_cost GROUP BY ALL ORDER BY 1, 2"
+        ]
+      },
+      {
+        "id": "2709cbf4672d3e922d0f123e33b5439f",
+        "question": [
+          "Top 10 trucks to act on today (prescriptive ranking)"
+        ],
+        "sql": [
+          "SELECT priority_rank, truck_id, pit_id, risk_score, risk_band, likely_failure_mode, usd_avoided_if_actioned, recommended_action FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest ORDER BY priority_rank LIMIT 10"
+        ]
+      },
+      {
+        "id": "bd829731a60c82459eb30ce9877ad9ee",
+        "question": [
+          "Fleet physical availability by pit"
+        ],
+        "sql": [
+          "SELECT `Pit`, MEASURE(`Physical Availability`) AS physical_availability FROM fe_bar_cordillera.gold.apm_fleet_availability GROUP BY ALL ORDER BY 1"
+        ]
+      }
+    ]
+  },
+  "benchmarks": {
+    "questions": [
+      {
+        "id": "0035be2724ed0deb19ebf4d3eb8335e7",
+        "question": [
+          "How many trucks are currently down for unplanned maintenance?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) AS trucks_down_unplanned FROM fe_bar_cordillera.gold.truck_health_snapshot WHERE current_status = 'down_unplanned'"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "20a6dd13da0e28f5e8778c8311711665",
+        "question": [
+          "Which trucks had 30-day availability below 88%?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT truck_id, availability_30d FROM fe_bar_cordillera.gold.truck_health_snapshot WHERE availability_30d < 0.88 ORDER BY availability_30d"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2c8ac4aac6dab7ce140ba934371e84a4",
+        "question": [
+          "How many USD could we avoid today if we act on all high-risk alerts?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT SUM(usd_avoided_if_actioned) AS usd_avoided FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest AND risk_band = 'high'"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2eea5101354b622d32bcb8f1d1eecbf3",
+        "question": [
+          "What is the average failure risk score by pit today?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT pit_id, ROUND(AVG(risk_score), 4) AS avg_risk_score FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest GROUP BY pit_id ORDER BY pit_id"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "358db86bc356e5131ae9d42fa5a1a316",
+        "question": [
+          "How many trucks are in the high risk band today?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT COUNT(*) AS high_risk_trucks FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest AND risk_band = 'high'"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "3787905162e404da54014c50d9e42980",
+        "question": [
+          "What are the top 3 risk drivers for the truck with the highest risk today?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT d.driver_rank, d.feature FROM fe_bar_cordillera.gold.failure_risk_drivers d WHERE d.is_latest AND d.truck_id = (SELECT truck_id FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest ORDER BY risk_score DESC LIMIT 1) ORDER BY d.driver_rank"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "47ace042db1a3acccb6b65c9e6f64728",
+        "question": [
+          "¿Cuál fue la disponibilidad física por rajo en noviembre 2026?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT pit_id, ROUND(SUM(available_hours) / SUM(calendar_hours), 4) AS disponibilidad FROM fe_bar_cordillera.gold.fleet_availability_daily WHERE date >= DATE'2026-11-01' AND date < DATE'2026-12-01' GROUP BY pit_id ORDER BY pit_id"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4a38b553f9460bc7f0210b89f899d351",
+        "question": [
+          "Which pit had the highest unplanned downtime cost in November 2026?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT pit_id, unplanned_downtime_cost_usd FROM fe_bar_cordillera.gold.downtime_cost_by_site WHERE month = DATE'2026-11-01' ORDER BY unplanned_downtime_cost_usd DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "5c543b2a73303499e1db8219bab584c7",
+        "question": [
+          "What is the MTBF in operating hours by pit?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT pit_id, ROUND(SUM(operating_hours) / SUM(major_failures), 1) AS mtbf_hours FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY pit_id"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "6b2c88f5a0fd9e6fd19800dcf5f027ea",
+        "question": [
+          "Show the weekly fleet physical availability for the last 8 weeks of data"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT DATE_TRUNC('WEEK', date) AS week, ROUND(SUM(available_hours) / SUM(calendar_hours), 4) AS physical_availability FROM fe_bar_cordillera.gold.fleet_availability_daily WHERE date > (SELECT MAX(date) FROM fe_bar_cordillera.gold.fleet_availability_daily) - INTERVAL 56 DAYS GROUP BY 1 ORDER BY 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "926027b8ac9431de73784826ae92f457",
+        "question": [
+          "Show total tons delivered to the crushers per month"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT DATE_TRUNC('MONTH', date) AS month, ROUND(SUM(tons_delivered), 0) AS tons_delivered FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY 1 ORDER BY 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "92f9a6202180a756a6efa8858cef0ad3",
+        "question": [
+          "What is the PM compliance by pit over the whole period?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT pit_id, ROUND(SUM(pm_on_time) / SUM(pm_due), 4) AS pm_compliance FROM fe_bar_cordillera.gold.pm_compliance_weekly GROUP BY pit_id ORDER BY pit_id"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b22c46d1c756a94ce20897a710d5065a",
+        "question": [
+          "Which trucks have their preventive maintenance overdue by more than 3 days?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT truck_id, pm_overdue_days FROM fe_bar_cordillera.gold.truck_health_snapshot WHERE pm_overdue_days > 3 ORDER BY pm_overdue_days DESC"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b37f7c1a9b1770eacca57a48735df182",
+        "question": [
+          "What is the utilization of availability by pit?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT pit_id, ROUND(SUM(operating_hours) / SUM(available_hours), 4) AS utilization FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY pit_id"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c3c8c562e4746601301a1ae8f583eff0",
+        "question": [
+          "What is the total maintenance cost (parts plus labour) per pit?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT pit_id, SUM(parts_cost_usd + labor_cost_usd) AS maintenance_cost_usd FROM fe_bar_cordillera.gold.downtime_cost_by_site GROUP BY pit_id ORDER BY maintenance_cost_usd DESC"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d14621f158d02d87cf89f8c6b960d1c0",
+        "question": [
+          "Which pit has the highest total major failures?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT pit_id, SUM(major_failures) AS major_failures FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY major_failures DESC LIMIT 1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d16aaa077a06fba3d865ccca59574346",
+        "question": [
+          "What was the fleet physical availability by pit over the whole period?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT pit_id, ROUND(SUM(available_hours) / SUM(calendar_hours), 4) AS physical_availability FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY pit_id"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d21129cc588a7ed36d4c3729b40b4a50",
+        "question": [
+          "Which 5 haul trucks have the highest failure risk today?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT truck_id, risk_score FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest ORDER BY risk_score DESC LIMIT 5"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "e5a7deed8075a8bcddc8287acf682fa2",
+        "question": [
+          "What is the total unplanned downtime cost in USD per pit?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT pit_id, SUM(unplanned_downtime_cost_usd) AS unplanned_downtime_cost_usd FROM fe_bar_cordillera.gold.downtime_cost_by_site GROUP BY pit_id ORDER BY unplanned_downtime_cost_usd DESC"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ffc605b8981ba8fbfcace63ec2d77ffa",
+        "question": [
+          "¿Cuántas fallas mayores hubo por mes?"
+        ],
+        "answer": [
+          {
+            "format": "SQL",
+            "content": [
+              "SELECT DATE_TRUNC('MONTH', date) AS month, SUM(major_failures) AS major_failures FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY 1 ORDER BY 1"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

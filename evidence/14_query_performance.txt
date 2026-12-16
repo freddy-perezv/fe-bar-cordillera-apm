@@ -1,0 +1,19 @@
+# Query / page performance (warm cache, 15 repeats, calls in parallel per page = max of calls)
+
+page               p50 ms   p95 ms   target  result
+Control Tower         422      794     2000  PASS
+Truck Detail          410      453     2000  PASS
+Work Orders           403      525     2000  PASS
+What-if               399      409     2000  PASS
+Governance            396      404     2000  PASS
+
+API-level latency of the data calls behind first paint; static assets are served from the app container with caching.
+
+# Key SQL timings on the serverless 2X-Small warehouse (Statement Execution API, warm, best of 3)
+
+query                                               ms    rows
+metric view: availability by pit                   878       3
+metric view: monthly downtime cost                 901      21
+prescriptive ranking (latest day)                  793      20
+truck telemetry 7 d (silver, clustered)           1368    1800
+fleet availability daily full scan                 759       3

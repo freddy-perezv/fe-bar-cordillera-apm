@@ -1,0 +1,32 @@
+# Lakebase sync check (database cordillera_ops, schema ops)
+
+table                       UC gold rows  Lakebase rows  match  sync state
+truck_health_snapshot                 60             60  True   SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE
+failure_risk_scores                10751          10751  True   SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE
+failure_risk_drivers               32253          32253  True   SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE
+
+Write-back round-trip test (ops.maintenance_actions):
+{
+  "inserted_action_id": 9,
+  "read_back": [
+    "reschedule",
+    "WRITEBACK_TEST"
+  ],
+  "round_trip_ms": 6.9,
+  "pass": true
+}
+
+App service-principal grants:
+{
+  "GRANT USAGE ON SCHEMA ops": "ok",
+  "GRANT SELECT ON ops.truck_health_snapshot, ops.failure_risk_scores, ops.failure_risk_drivers": "ok",
+  "GRANT SELECT, INSERT, UPDATE ON ops.maintenance_actions, ops.scenarios, ops.alert_acknowledgements": "ok",
+  "GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ops": "ok"
+}
+
+Write-back tables landed to Delta (ops.*_history):
+{
+  "maintenance_actions": 9,
+  "scenarios": 4,
+  "alert_acknowledgements": 4
+}

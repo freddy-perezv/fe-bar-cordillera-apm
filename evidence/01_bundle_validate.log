@@ -1,0 +1,10 @@
+$ databricks bundle validate --strict
+Name: cordillera_apm
+Target: dev
+Workspace:
+  Host: https://adb-7405608876622599.19.azuredatabricks.net
+  User: <owner>
+  Path: /Workspace/Users/<owner>/.bundle/cordillera_apm/dev
+
+Validation OK!
+exit code: 0

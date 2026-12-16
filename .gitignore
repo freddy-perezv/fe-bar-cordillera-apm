@@ -1,0 +1,26 @@
+# secrets / local config - never commit
+.env
+.env.*
+*.pem
+*.key
+.databrickscfg
+.databricks/
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# raw / generated data (only small samples under evidence/ and data_samples/ are committed)
+data/
+landing/
+*.parquet
+!evidence/**/*.parquet
+# app
+app/node_modules/
+app/dist/
+app/client/dist/
+app/.databricks/
+# os / editors
+.DS_Store
+.idea/
+.vscode/

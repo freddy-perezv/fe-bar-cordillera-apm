@@ -1,0 +1,125 @@
+# Governance as code for catalog fe_bar_cordillera (applied by job_apm_governance / apply_governance).
+# Groups must be ACCOUNT-level groups (Unity Catalog cannot grant to workspace-local groups).
+
+# NOTE: this metastore enforces governed tag policies: cost_center in {engineering,...},
+# sensitivity in {high, medium, low}, data_classification in {public, internal, confidential, restricted}.
+# Product-level cost attribution therefore uses the free-form `project` tag.
+common_tags:
+  domain: apm
+  project: cordillera_apm
+  owner: reliability-engineering
+  cost_center: engineering
+  env: dev
+
+layer_tags:            # per schema -> applied to the schema and every table in it
+  bronze: {layer: bronze, data_classification: internal, sensitivity: medium}
+  silver: {layer: silver, data_classification: internal, sensitivity: medium}
+  gold:   {layer: gold,   data_classification: internal, sensitivity: low}
+  ml:     {layer: ml,     data_classification: internal, sensitivity: low}
+  ops:    {layer: ops,    data_classification: confidential, sensitivity: medium}
+
+column_tags:           # table -> column -> tags
+  silver.telemetry_clean:
+    operator_id: {sensitivity: high, data_classification: confidential, pii_type: pseudonymized_operator_id}
+    lat: {sensitivity: medium, pii_type: geo_coordinates}
+    lon: {sensitivity: medium, pii_type: geo_coordinates}
+  silver.operators_shifts:
+    operator_id: {sensitivity: high, data_classification: confidential, pii_type: pseudonymized_operator_id}
+  bronze.telemetry_raw:
+    operator_id: {sensitivity: high, data_classification: confidential, pii_type: pseudonymized_operator_id}
+
+# Least-privilege grant matrix (documented in docs/governance.md)
+grants:
+  apm_engineers:            # reliability engineers: full read incl. raw + features, can create in ml
+    - {securable: "CATALOG fe_bar_cordillera", privileges: [USE CATALOG]}
+    - {securable: "SCHEMA fe_bar_cordillera.bronze", privileges: [USE SCHEMA, SELECT]}
+    - {securable: "SCHEMA fe_bar_cordillera.silver", privileges: [USE SCHEMA, SELECT]}
+    - {securable: "SCHEMA fe_bar_cordillera.gold", privileges: [USE SCHEMA, SELECT]}
+    - {securable: "SCHEMA fe_bar_cordillera.ml", privileges: [USE SCHEMA, SELECT, CREATE TABLE, CREATE MODEL, EXECUTE]}
+    - {securable: "SCHEMA fe_bar_cordillera.ops", privileges: [USE SCHEMA, SELECT]}
+  apm_planners:             # maintenance planners: silver (row-filtered by pit) + gold + ops write-back history
+    - {securable: "CATALOG fe_bar_cordillera", privileges: [USE CATALOG]}
+    - {securable: "SCHEMA fe_bar_cordillera.silver", privileges: [USE SCHEMA]}
+    - {securable: "TABLE fe_bar_cordillera.silver.telemetry_clean", privileges: [SELECT]}
+    - {securable: "TABLE fe_bar_cordillera.silver.work_orders_clean", privileges: [SELECT]}
+    - {securable: "SCHEMA fe_bar_cordillera.gold", privileges: [USE SCHEMA, SELECT]}
+    - {securable: "SCHEMA fe_bar_cordillera.ops", privileges: [USE SCHEMA, SELECT]}
+  apm_executives:           # VP Ops & staff: governed KPIs only (gold + metric views)
+    - {securable: "CATALOG fe_bar_cordillera", privileges: [USE CATALOG]}
+    - {securable: "SCHEMA fe_bar_cordillera.gold", privileges: [USE SCHEMA, SELECT]}
+  apm_auditors:             # internal audit: read gold/ops + quality evidence, no raw telemetry
+    - {securable: "CATALOG fe_bar_cordillera", privileges: [USE CATALOG]}
+    - {securable: "SCHEMA fe_bar_cordillera.gold", privileges: [USE SCHEMA, SELECT]}
+    - {securable: "SCHEMA fe_bar_cordillera.ops", privileges: [USE SCHEMA, SELECT]}
+    - {securable: "SCHEMA fe_bar_cordillera.silver", privileges: [USE SCHEMA]}
+    - {securable: "TABLE fe_bar_cordillera.silver.telemetry_quarantine", privileges: [SELECT]}
+
+# App service principal (resolved at runtime from the app name): read-only on what the app shows
+app_grants:
+  - {securable: "CATALOG fe_bar_cordillera", privileges: [USE CATALOG]}
+  - {securable: "SCHEMA fe_bar_cordillera.gold", privileges: [USE SCHEMA, SELECT]}
+  - {securable: "SCHEMA fe_bar_cordillera.ops", privileges: [USE SCHEMA, SELECT]}
+  - {securable: "SCHEMA fe_bar_cordillera.ml", privileges: [USE SCHEMA, SELECT]}
+  - {securable: "SCHEMA fe_bar_cordillera.silver", privileges: [USE SCHEMA]}
+  - {securable: "TABLE fe_bar_cordillera.silver.telemetry_clean", privileges: [SELECT]}
+  - {securable: "TABLE fe_bar_cordillera.silver.work_orders_clean", privileges: [SELECT]}
+  - {securable: "TABLE fe_bar_cordillera.silver.pit_geometry", privileges: [SELECT]}
+  - {securable: "TABLE fe_bar_cordillera.silver.telemetry_quarantine", privileges: [SELECT]}
+  - {securable: "TABLE fe_bar_cordillera.silver.failure_events", privileges: [SELECT]}
+  - {securable: "FUNCTION fe_bar_cordillera.ops.pit_row_filter", privileges: [EXECUTE]}
+  - {securable: "FUNCTION fe_bar_cordillera.ops.mask_operator_id", privileges: [EXECUTE]}
+
+# column comments for columns that are not self-documented by the pipeline schema
+column_comments:
+  truck_id: "Haul truck asset id (T001-T060)"
+  pit_id: "Pit: PIT_NORTE, PIT_SUR or PIT_ESTE"
+  date: "UTC calendar day"
+  month: "First day of the month (UTC)"
+  week_start: "Monday of the ISO week (UTC)"
+  score_date: "UTC day the risk score describes (end-of-day state)"
+  calendar_hours: "Calendar hours in the period (24 per truck-day)"
+  planned_down_hours: "Hours in planned maintenance (PM, inspections that take the truck down)"
+  unplanned_down_hours: "Hours down for unplanned corrective maintenance"
+  available_hours: "Calendar minus planned and unplanned maintenance hours"
+  physical_availability: "available_hours / calendar_hours"
+  operating_hours: "Hours reporting telemetry outside the parked zone"
+  tons_delivered: "Tonnes dumped at the primary crusher"
+  haul_cycles: "Number of dump events (completed haul cycles)"
+  major_failures: "Count of major unplanned failures"
+  trucks: "Distinct trucks in the group"
+  mtbf_hours: "Mean time between major failures (operating hours / failures)"
+  mttr_hours: "Mean time to repair: downtime hours per major failure"
+  unplanned_downtime_cost_usd: "Unplanned down hours x assumed USD/hour (assumption)"
+  parts_cost_usd: "Parts and external services cost, USD (synthetic)"
+  labor_cost_usd: "Labour hours x assumed labour rate, USD (assumption)"
+  unplanned_repair_cost_usd: "Parts + labour of unplanned work orders, USD"
+  total_unplanned_cost_usd: "Unplanned downtime cost + unplanned repair cost, USD (simulated)"
+  assumed_cost_per_hour_usd: "Assumed cost of one unplanned truck-hour (config/business_assumptions.yml)"
+  pm_due: "Preventive maintenance services due in the week"
+  pm_on_time: "PMs executed within due +/- 72 h"
+  pm_not_on_time: "PMs executed outside the window or still open"
+  pm_overdue_open: "PMs past due and not yet executed"
+  pm_compliance: "pm_on_time / pm_due"
+  avg_delay_days: "Average PM execution delay vs due date, days (negative = early)"
+  risk_score: "P(major failure within 72 h) from the @champion model"
+  max_risk_score_day: "Highest hourly risk score during the day"
+  risk_band: "high (>= alert threshold), medium (>= half threshold), low"
+  alert: "risk_score >= alert_threshold (80 % precision operating point)"
+  alert_threshold: "Probability threshold chosen on validation at 80 % precision"
+  likely_failure_mode: "Failure mode implied by the strongest risk-raising sensor driver"
+  expected_unplanned_cost_usd: "risk_score x cost of the failure if unplanned (simulated)"
+  usd_avoided_if_actioned: "Expected USD avoided if the planner acts now (simulated, to be validated in pilot)"
+  recommended_action: "Prescriptive action for the planner"
+  priority_rank: "Rank by usd_avoided_if_actioned on the latest day (1 = act first)"
+  is_latest: "True for the most recent score_date"
+  actual_failure_within_72h: "Ground label from CMMS (null for the last 72 h - not yet known)"
+  model_version: "Unity Catalog model version that produced the score"
+  scored_hour_ts: "Truck-hour whose features produced the daily score"
+  driver_rank: "1 = strongest contribution to the risk score"
+  feature: "Model feature name"
+  feature_label: "Plain-language feature description"
+  unit: "Unit of feature_value"
+  feature_value: "Feature value at scored_hour_ts"
+  shap_value: "TreeSHAP contribution in log-odds (positive raises risk)"
+  direction: "raises_risk or lowers_risk"
+  explanation: "Planner-readable explanation of the driver"

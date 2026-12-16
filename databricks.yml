@@ -1,0 +1,62 @@
+# Declarative Automation Bundle (formerly Databricks Asset Bundles) for Cordillera Minerals APM.
+# One bundle deploys every workspace asset: SQL warehouse, Spark Declarative Pipeline, Lakeflow Job,
+# registered model, Lakebase project + database, AI Search endpoint, Databricks App and AI/BI dashboard.
+bundle:
+  name: cordillera_apm
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog that owns every table, volume, function and model of this product
+    default: fe_bar_cordillera
+  landing_path:
+    description: Landing UC Volume for Auto Loader
+    default: /Volumes/fe_bar_cordillera/bronze/landing
+  warehouse_id:
+    description: Dedicated serverless SQL warehouse (resolved from the bundle-managed warehouse)
+    default: ${resources.sql_warehouses.cordillera_apm_wh.id}
+  app_name:
+    description: Databricks App name (lowercase letters, digits, hyphens; max 30 chars)
+    default: cordillera-apm-control-tower
+  lakebase_project:
+    description: Lakebase Postgres Autoscaling project id
+    default: cordillera-ops
+  lakebase_database:
+    description: Postgres database for operational serving + write-back
+    default: cordillera_ops
+  vs_endpoint:
+    description: AI Search (formerly Vector Search) endpoint dedicated to this product
+    default: cordillera-apm-ai-search
+  serving_endpoint:
+    description: Real-time Model Serving endpoint for the failure-risk model
+    default: apm-failure-risk
+  llm_endpoint:
+    description: Foundation model used by the Maintenance Copilot
+    default: databricks-claude-sonnet-5-5
+  notification_email:
+    description: Failure notification recipient for job runs
+    default: ${workspace.current_user.userName}
+
+targets:
+  dev:
+    default: true
+    workspace:
+      profile: fe-bar-personal
+      host: https://adb-7405608876622599.19.azuredatabricks.net
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    presets:
+      tags:
+        domain: apm
+        project: cordillera_apm
+        cost_center: engineering
+        env: dev
+        owner: reliability-engineering
+
+  # CI target: same workspace, credentials from environment (OAuth M2M service principal) - used by
+  # .github/workflows/validate.yml for `bundle validate`. Never deployed from CI in this project.
+  ci:
+    workspace:
+      host: https://adb-7405608876622599.19.azuredatabricks.net
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/ci

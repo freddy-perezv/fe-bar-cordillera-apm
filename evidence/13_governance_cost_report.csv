@@ -1,0 +1,8 @@
+category,dbus,usd_list,share_of_total,method
+serving_and_search,0.7566666666666666,0.059776,1.0,billing system.billing.usage (7 d)
+GOVERNANCE_TAX,0.0,0.0,0.0,billing: governance job + DQ monitoring / all product DBUs (quality_gate task inside e2e job not separable)
+proxy:governance_tasks,,,0.13341652183705652,run-time proxy: 898 serverless seconds
+proxy:quarantine_flow,,,0.022652252344338007,run-time proxy: 152 serverless seconds
+proxy:product_tasks,,,0.5535340158178003,run-time proxy: 3726 serverless seconds
+proxy:pipeline_flows,,,0.29039721000080526,run-time proxy: 1955 serverless seconds
+GOVERNANCE_TAX_PROXY,,,0.15606877418139453,"run-time proxy: (governance tasks + quarantine flow) / all task + flow seconds, last 10 runs"

@@ -1,0 +1,36 @@
+# App smoke test - 2026-12-16 05:07 UTC
+# app: cordillera-apm-control-tower  (URL withheld from evidence; auth: caller OAuth, token not logged)
+
+PASS  GET  /health                                          HTTP 200     1904 ms  {"status":"ok"}
+PASS  GET  /                                                HTTP 200      393 ms  2581 bytes html
+PASS  POST /api/analytics/query/kpi_fleet_30d               HTTP 200      534 ms  2 SSE events
+PASS  POST /api/analytics/query/kpi_cost_reliability        HTTP 200      385 ms  1 SSE events
+PASS  POST /api/analytics/query/kpi_pm_and_risk             HTTP 200      396 ms  1 SSE events
+PASS  POST /api/analytics/query/availability_trend          HTTP 200      415 ms  1 SSE events
+PASS  POST /api/analytics/query/risk_ranking                HTTP 200      402 ms  1 SSE events
+PASS  POST /api/analytics/query/pit_geometry                HTTP 200      390 ms  1 SSE events
+PASS  POST /api/analytics/query/truck_positions             HTTP 200      407 ms  1 SSE events
+PASS  POST /api/analytics/query/truck_telemetry             HTTP 200      773 ms  1 SSE events
+PASS  POST /api/analytics/query/truck_work_orders           HTTP 200      409 ms  1 SSE events
+PASS  POST /api/analytics/query/truck_features_latest       HTTP 200      384 ms  1 SSE events
+PASS  POST /api/analytics/query/dq_expectations             HTTP 200      401 ms  1 SSE events
+PASS  POST /api/analytics/query/data_health_checks          HTTP 200      382 ms  1 SSE events
+PASS  POST /api/analytics/query/psi_drift                   HTTP 200      384 ms  1 SSE events
+PASS  POST /api/analytics/query/lineage_edges               HTTP 200      385 ms  1 SSE events
+PASS  POST /api/analytics/query/governance_cost             HTTP 200      389 ms  1 SSE events
+PASS  POST /api/analytics/query/model_summary               HTTP 200      399 ms  1 SSE events
+PASS  POST /api/analytics/query/whatif_baseline             HTTP 200      430 ms  1 SSE events
+PASS  GET  /api/ops/queue?pit=ALL&band=ALL&minUsd=0         HTTP 200      456 ms  60 trucks in queue
+PASS  GET  /api/ops/truck/T010                              HTTP 200      496 ms  truck T010: 3 drivers
+PASS  POST /api/ops/actions                                 HTTP 201      401 ms  action_id=10
+PASS  GET  /api/ops/actions?limit=5                         HTTP 200      422 ms  5 recent decisions
+PASS  POST /api/ops/ack                                     HTTP 201      410 ms  ack_id=5
+PASS  POST /api/whatif/compute                              HTTP 200      385 ms  USD/yr 9,688,464 (simulated); avail 0.9199
+PASS  POST /api/ops/scenarios                               HTTP 201      421 ms  scenario_id=5 saved to ops.scenarios
+PASS  GET  /api/ops/scenarios                               HTTP 200      409 ms  5 saved scenarios
+PASS  POST /api/copilot/ask                                 HTTP 200     3278 ms  citations=['CM-COND-006§1', 'CM-COND-006§2.1', 'CM-COND-006§2.2', 'CM-COND-006§4', 'CM-HYD-001§1.2', 'CM-HYD-001§3.3'] not_found=False
+PASS  POST /api/copilot/ask                                 HTTP 200     1595 ms  not_found=True
+PASS  POST /api/risk/score                                  HTTP 200      526 ms  risk_score=0.56732 endpoint round-trip 106 ms
+PASS  POST /api/ops/actions                                 HTTP 400      401 ms  rejected as expected
+
+SUMMARY: 31/31 checks passed

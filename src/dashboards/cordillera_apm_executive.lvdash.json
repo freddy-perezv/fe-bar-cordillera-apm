@@ -1,0 +1,825 @@
+{
+  "datasets": [
+    {
+      "name": "ds_kpi_availability_30d",
+      "displayName": "KPI - physical availability, last 30 days",
+      "queryLines": [
+        "SELECT MEASURE(`Physical Availability`) AS physical_availability_30d ",
+        "FROM fe_bar_cordillera.gold.apm_fleet_availability ",
+        "WHERE Date > (SELECT date_sub(MAX(Date), 30) FROM fe_bar_cordillera.gold.apm_fleet_availability)"
+      ]
+    },
+    {
+      "name": "ds_kpi_cost_month",
+      "displayName": "KPI - unplanned downtime cost, last full month, MTBF and MTTR",
+      "queryLines": [
+        "SELECT MEASURE(`Unplanned Downtime Cost USD`) AS unplanned_cost_usd, ",
+        "MEASURE(`MTBF Hours`) AS mtbf_hours, ",
+        "MEASURE(`MTTR Hours`) AS mttr_hours ",
+        "FROM fe_bar_cordillera.gold.apm_downtime_cost ",
+        "WHERE Month = (SELECT CASE WHEN MAX(Date) = last_day(MAX(Date)) THEN date_trunc('MONTH', MAX(Date)) ELSE add_months(date_trunc('MONTH', MAX(Date)), -1) END FROM fe_bar_cordillera.gold.apm_fleet_availability)"
+      ]
+    },
+    {
+      "name": "ds_kpi_risk_today",
+      "displayName": "KPI - high-risk alerts and USD avoidable, latest scoring day",
+      "queryLines": [
+        "SELECT SUM(CASE WHEN alert THEN 1 ELSE 0 END) AS high_risk_alerts_today, ",
+        "SUM(CASE WHEN alert THEN usd_avoided_if_actioned ELSE 0 END) AS usd_avoidable_today ",
+        "FROM fe_bar_cordillera.gold.failure_risk_scores ",
+        "WHERE is_latest AND score_date = (SELECT MAX(score_date) FROM fe_bar_cordillera.gold.failure_risk_scores)"
+      ]
+    },
+    {
+      "name": "ds_risk_top10",
+      "displayName": "Top 10 trucks to act on, latest scoring day",
+      "queryLines": [
+        "SELECT priority_rank, truck_id, pit_id, risk_score, risk_band, likely_failure_mode, usd_avoided_if_actioned, recommended_action ",
+        "FROM fe_bar_cordillera.gold.failure_risk_scores ",
+        "WHERE is_latest AND score_date = (SELECT MAX(score_date) FROM fe_bar_cordillera.gold.failure_risk_scores) AND priority_rank <= 10 ",
+        "ORDER BY priority_rank"
+      ]
+    },
+    {
+      "name": "ds_avail_weekly",
+      "displayName": "Physical availability by week and pit",
+      "queryLines": [
+        "SELECT Week, Pit, MEASURE(`Physical Availability`) AS physical_availability ",
+        "FROM fe_bar_cordillera.gold.apm_fleet_availability ",
+        "GROUP BY ALL ",
+        "ORDER BY Week"
+      ]
+    },
+    {
+      "name": "ds_cost_monthly",
+      "displayName": "Unplanned downtime cost by month and pit",
+      "queryLines": [
+        "SELECT Month, Pit, MEASURE(`Unplanned Downtime Cost USD`) AS unplanned_downtime_cost_usd ",
+        "FROM fe_bar_cordillera.gold.apm_downtime_cost ",
+        "GROUP BY ALL ",
+        "ORDER BY Month"
+      ]
+    },
+    {
+      "name": "ds_pm_weekly",
+      "displayName": "PM compliance by week and pit",
+      "queryLines": [
+        "SELECT week_start, pit_id, pm_due, pm_on_time, pm_compliance ",
+        "FROM fe_bar_cordillera.gold.pm_compliance_weekly ",
+        "ORDER BY week_start, pit_id"
+      ]
+    },
+    {
+      "name": "ds_model",
+      "displayName": "Champion model performance (held-out synthetic test window)",
+      "queryLines": [
+        "SELECT champion_version, model_kind, alert_threshold, data_cutoff, test_events_evaluated, ",
+        "test_pr_auc, test_recall_at_80_precision, median_lead_time_hours, false_alarm_rate_per_truck_week, ",
+        "test_recall_at_threshold, test_precision_at_threshold ",
+        "FROM fe_bar_cordillera.gold.model_performance_summary"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "executive_overview",
+      "displayName": "Executive overview",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "header",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Cordillera Minerals - Executive overview\n",
+                "\n",
+                "Synthetic data, fictional customer. USD figures simulated, to be validated in pilot with customer baseline."
+              ]
+            }
+          },
+          "position": {"x": 0, "y": 0, "width": 8, "height": 2}
+        },
+        {
+          "widget": {
+            "name": "filter-pit",
+            "queries": [
+              {
+                "name": "q_pit_avail",
+                "query": {
+                  "datasetName": "ds_avail_weekly",
+                  "fields": [{"name": "Pit", "expression": "`Pit`"}],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "q_pit_cost",
+                "query": {
+                  "datasetName": "ds_cost_monthly",
+                  "fields": [{"name": "Pit", "expression": "`Pit`"}],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "q_pit_pm",
+                "query": {
+                  "datasetName": "ds_pm_weekly",
+                  "fields": [{"name": "pit_id", "expression": "`pit_id`"}],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "q_pit_risk",
+                "query": {
+                  "datasetName": "ds_risk_top10",
+                  "fields": [{"name": "pit_id", "expression": "`pit_id`"}],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {"fieldName": "Pit", "displayName": "Pit", "queryName": "q_pit_avail"},
+                  {"fieldName": "Pit", "displayName": "Pit", "queryName": "q_pit_cost"},
+                  {"fieldName": "pit_id", "displayName": "Pit", "queryName": "q_pit_pm"},
+                  {"fieldName": "pit_id", "displayName": "Pit", "queryName": "q_pit_risk"}
+                ]
+              },
+              "frame": {"showTitle": true, "title": "Pit"}
+            }
+          },
+          "position": {"x": 8, "y": 0, "width": 4, "height": 2}
+        },
+        {
+          "widget": {
+            "name": "kpi-availability-30d",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_kpi_availability_30d",
+                  "fields": [{"name": "physical_availability_30d", "expression": "`physical_availability_30d`"}],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "physical_availability_30d",
+                  "displayName": "Physical availability",
+                  "format": {"type": "number-percent", "decimalPlaces": {"type": "max", "places": 1}}
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "Physical availability - last 30 days",
+                "description": "Fleet-wide, 30 days to the latest data date (14-Dec-2026)"
+              }
+            }
+          },
+          "position": {"x": 0, "y": 2, "width": 3, "height": 3}
+        },
+        {
+          "widget": {
+            "name": "kpi-unplanned-cost-month",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_kpi_cost_month",
+                  "fields": [{"name": "unplanned_cost_usd", "expression": "`unplanned_cost_usd`"}],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "unplanned_cost_usd",
+                  "displayName": "Unplanned downtime cost (USD)",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {"type": "max", "places": 2}
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "Unplanned downtime cost - last full month",
+                "description": "Nov-2026, all pits, simulated USD"
+              }
+            }
+          },
+          "position": {"x": 3, "y": 2, "width": 3, "height": 3}
+        },
+        {
+          "widget": {
+            "name": "kpi-mtbf",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_kpi_cost_month",
+                  "fields": [{"name": "mtbf_hours", "expression": "`mtbf_hours`"}],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "mtbf_hours",
+                  "displayName": "MTBF",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {"type": "max", "places": 0},
+                    "formatTemplate": "{{ @formatted }} h"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "MTBF (mean time between failures)",
+                "description": "Last full month (Nov-2026), fleet-wide"
+              }
+            }
+          },
+          "position": {"x": 6, "y": 2, "width": 3, "height": 3}
+        },
+        {
+          "widget": {
+            "name": "kpi-mttr",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_kpi_cost_month",
+                  "fields": [{"name": "mttr_hours", "expression": "`mttr_hours`"}],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "mttr_hours",
+                  "displayName": "MTTR",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {"type": "max", "places": 1},
+                    "formatTemplate": "{{ @formatted }} h"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "MTTR (mean time to repair)",
+                "description": "Last full month (Nov-2026), fleet-wide"
+              }
+            }
+          },
+          "position": {"x": 9, "y": 2, "width": 3, "height": 3}
+        },
+        {
+          "widget": {
+            "name": "kpi-alerts-today",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_kpi_risk_today",
+                  "fields": [{"name": "high_risk_alerts_today", "expression": "`high_risk_alerts_today`"}],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "high_risk_alerts_today",
+                  "displayName": "High-risk alerts"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "High-risk alerts today",
+                "description": "Trucks with alert = true on the latest scoring day (14-Dec-2026)"
+              }
+            }
+          },
+          "position": {"x": 0, "y": 5, "width": 6, "height": 3}
+        },
+        {
+          "widget": {
+            "name": "kpi-usd-avoidable-today",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_kpi_risk_today",
+                  "fields": [{"name": "usd_avoidable_today", "expression": "`usd_avoidable_today`"}],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "usd_avoidable_today",
+                  "displayName": "USD avoidable today",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {"type": "max", "places": 2}
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "USD avoidable today if actioned",
+                "description": "Sum of usd_avoided_if_actioned over today's alerts, simulated USD"
+              }
+            }
+          },
+          "position": {"x": 6, "y": 5, "width": 6, "height": 3}
+        },
+        {
+          "widget": {
+            "name": "chart-availability-weekly",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_avail_weekly",
+                  "fields": [
+                    {"name": "Week", "expression": "`Week`"},
+                    {"name": "Pit", "expression": "`Pit`"},
+                    {"name": "physical_availability", "expression": "`physical_availability`"}
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {"fieldName": "Week", "scale": {"type": "temporal"}, "displayName": "Week"},
+                "y": {
+                  "fieldName": "physical_availability",
+                  "scale": {"type": "quantitative"},
+                  "displayName": "Physical availability",
+                  "format": {"type": "number-percent", "decimalPlaces": {"type": "max", "places": 1}}
+                },
+                "color": {
+                  "fieldName": "Pit",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {"value": "PIT_NORTE", "color": "#0F2A3D"},
+                      {"value": "PIT_ESTE", "color": "#B87333"},
+                      {"value": "PIT_SUR", "color": "#3F7F9A"}
+                    ]
+                  },
+                  "displayName": "Pit"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "Weekly physical availability by pit",
+                "description": "Share of calendar hours available, by week"
+              }
+            }
+          },
+          "position": {"x": 0, "y": 8, "width": 6, "height": 6}
+        },
+        {
+          "widget": {
+            "name": "chart-downtime-cost-monthly",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_cost_monthly",
+                  "fields": [
+                    {"name": "Month", "expression": "`Month`"},
+                    {"name": "Pit", "expression": "`Pit`"},
+                    {"name": "unplanned_downtime_cost_usd", "expression": "`unplanned_downtime_cost_usd`"}
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {"fieldName": "Month", "scale": {"type": "temporal"}, "displayName": "Month"},
+                "y": {
+                  "fieldName": "unplanned_downtime_cost_usd",
+                  "scale": {"type": "quantitative"},
+                  "displayName": "Unplanned downtime cost (USD)",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {"type": "max", "places": 2}
+                  }
+                },
+                "color": {
+                  "fieldName": "Pit",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {"value": "PIT_NORTE", "color": "#0F2A3D"},
+                      {"value": "PIT_ESTE", "color": "#B87333"},
+                      {"value": "PIT_SUR", "color": "#3F7F9A"}
+                    ]
+                  },
+                  "displayName": "Pit"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "Monthly unplanned downtime cost by pit",
+                "description": "Simulated USD. Dec-2026 is month-to-date (data to 14-Dec)"
+              }
+            }
+          },
+          "position": {"x": 6, "y": 8, "width": 6, "height": 6}
+        },
+        {
+          "widget": {
+            "name": "chart-pm-compliance-weekly",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_pm_weekly",
+                  "fields": [
+                    {"name": "week_start", "expression": "`week_start`"},
+                    {"name": "pit_id", "expression": "`pit_id`"},
+                    {"name": "pm_compliance", "expression": "`pm_compliance`"}
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {"fieldName": "week_start", "scale": {"type": "temporal"}, "displayName": "Week"},
+                "y": {
+                  "fieldName": "pm_compliance",
+                  "scale": {"type": "quantitative"},
+                  "displayName": "PM compliance",
+                  "format": {"type": "number-percent", "decimalPlaces": {"type": "max", "places": 1}}
+                },
+                "color": {
+                  "fieldName": "pit_id",
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {"value": "PIT_NORTE", "color": "#0F2A3D"},
+                      {"value": "PIT_ESTE", "color": "#B87333"},
+                      {"value": "PIT_SUR", "color": "#3F7F9A"}
+                    ]
+                  },
+                  "displayName": "Pit"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "Weekly PM compliance by pit",
+                "description": "PM tasks done on time / PM tasks due, by week"
+              }
+            }
+          },
+          "position": {"x": 0, "y": 14, "width": 12, "height": 5}
+        },
+        {
+          "widget": {
+            "name": "table-top10-trucks",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_risk_top10",
+                  "fields": [
+                    {"name": "priority_rank", "expression": "`priority_rank`"},
+                    {"name": "truck_id", "expression": "`truck_id`"},
+                    {"name": "pit_id", "expression": "`pit_id`"},
+                    {"name": "risk_score", "expression": "`risk_score`"},
+                    {"name": "risk_band", "expression": "`risk_band`"},
+                    {"name": "likely_failure_mode", "expression": "`likely_failure_mode`"},
+                    {"name": "usd_avoided_if_actioned", "expression": "`usd_avoided_if_actioned`"},
+                    {"name": "recommended_action", "expression": "`recommended_action`"}
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {"fieldName": "priority_rank", "displayName": "Priority"},
+                  {"fieldName": "truck_id", "displayName": "Truck"},
+                  {"fieldName": "pit_id", "displayName": "Pit"},
+                  {
+                    "fieldName": "risk_score",
+                    "displayName": "Risk",
+                    "format": {"type": "number-percent", "decimalPlaces": {"type": "max", "places": 1}}
+                  },
+                  {"fieldName": "risk_band", "displayName": "Band"},
+                  {"fieldName": "likely_failure_mode", "displayName": "Likely failure mode"},
+                  {
+                    "fieldName": "usd_avoided_if_actioned",
+                    "displayName": "USD avoided if actioned",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "USD",
+                      "abbreviation": "compact",
+                      "decimalPlaces": {"type": "max", "places": 1}
+                    }
+                  },
+                  {"fieldName": "recommended_action", "displayName": "Recommended action"}
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "Top 10 trucks to act on today",
+                "description": "Ranked by priority for the latest scoring day (14-Dec-2026)"
+              }
+            }
+          },
+          "position": {"x": 0, "y": 19, "width": 12, "height": 8}
+        }
+      ]
+    },
+    {
+      "name": "reliability_model",
+      "displayName": "Reliability & model",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "reliability-header",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Reliability & model\n",
+                "\n",
+                "Champion failure-risk model on the held-out synthetic test window. Synthetic data, fictional customer."
+              ]
+            }
+          },
+          "position": {"x": 0, "y": 0, "width": 12, "height": 2}
+        },
+        {
+          "widget": {
+            "name": "model-pr-auc",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_model",
+                  "fields": [{"name": "test_pr_auc", "expression": "`test_pr_auc`"}],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "test_pr_auc",
+                  "displayName": "Test PR-AUC",
+                  "format": {"type": "number-plain", "decimalPlaces": {"type": "max", "places": 3}}
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "Test PR-AUC",
+                "description": "Champion model, held-out test window"
+              }
+            }
+          },
+          "position": {"x": 0, "y": 2, "width": 3, "height": 3}
+        },
+        {
+          "widget": {
+            "name": "model-recall-at-80-precision",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_model",
+                  "fields": [{"name": "test_recall_at_80_precision", "expression": "`test_recall_at_80_precision`"}],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "test_recall_at_80_precision",
+                  "displayName": "Recall at 80% precision",
+                  "format": {"type": "number-percent", "decimalPlaces": {"type": "max", "places": 1}}
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "Recall at 80% precision",
+                "description": "Share of failures caught when precision is held at 80%"
+              }
+            }
+          },
+          "position": {"x": 3, "y": 2, "width": 3, "height": 3}
+        },
+        {
+          "widget": {
+            "name": "model-median-lead-time",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_model",
+                  "fields": [{"name": "median_lead_time_hours", "expression": "`median_lead_time_hours`"}],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "median_lead_time_hours",
+                  "displayName": "Median lead time",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {"type": "max", "places": 1},
+                    "formatTemplate": "{{ @formatted }} h"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "Median lead time",
+                "description": "Warning time before a failure, median"
+              }
+            }
+          },
+          "position": {"x": 6, "y": 2, "width": 3, "height": 3}
+        },
+        {
+          "widget": {
+            "name": "model-false-alarm-rate",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_model",
+                  "fields": [{"name": "false_alarm_rate_per_truck_week", "expression": "`false_alarm_rate_per_truck_week`"}],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "false_alarm_rate_per_truck_week",
+                  "displayName": "False alarm rate",
+                  "format": {"type": "number-percent", "decimalPlaces": {"type": "max", "places": 1}}
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "False alarm rate per truck-week",
+                "description": "Alerts without a failure, per truck per week"
+              }
+            }
+          },
+          "position": {"x": 9, "y": 2, "width": 3, "height": 3}
+        },
+        {
+          "widget": {
+            "name": "table-model-champion",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_model",
+                  "fields": [
+                    {"name": "champion_version", "expression": "`champion_version`"},
+                    {"name": "model_kind", "expression": "`model_kind`"},
+                    {"name": "alert_threshold", "expression": "`alert_threshold`"},
+                    {"name": "data_cutoff", "expression": "`data_cutoff`"},
+                    {"name": "test_events_evaluated", "expression": "`test_events_evaluated`"},
+                    {"name": "test_precision_at_threshold", "expression": "`test_precision_at_threshold`"},
+                    {"name": "test_recall_at_threshold", "expression": "`test_recall_at_threshold`"}
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {"fieldName": "champion_version", "displayName": "Champion version"},
+                  {"fieldName": "model_kind", "displayName": "Model"},
+                  {
+                    "fieldName": "alert_threshold",
+                    "displayName": "Alert threshold",
+                    "format": {"type": "number-percent", "decimalPlaces": {"type": "max", "places": 1}}
+                  },
+                  {"fieldName": "data_cutoff", "displayName": "Data cutoff"},
+                  {"fieldName": "test_events_evaluated", "displayName": "Test events evaluated"},
+                  {
+                    "fieldName": "test_precision_at_threshold",
+                    "displayName": "Precision at alert threshold",
+                    "format": {"type": "number-percent", "decimalPlaces": {"type": "max", "places": 1}}
+                  },
+                  {
+                    "fieldName": "test_recall_at_threshold",
+                    "displayName": "Recall at alert threshold",
+                    "format": {"type": "number-percent", "decimalPlaces": {"type": "max", "places": 1}}
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "showDescription": true,
+                "title": "Champion model details",
+                "description": "Source: gold.model_performance_summary. Actionable 24h recall not reported (null in source)"
+              }
+            }
+          },
+          "position": {"x": 0, "y": 5, "width": 12, "height": 5}
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {"light": "#F5F6F7", "dark": "#1F272D"},
+      "widgetBackgroundColor": {"light": "#FFFFFF", "dark": "#11171C"},
+      "widgetBorderColor": {"light": "#FFFFFF", "dark": "#11171C"},
+      "fontColor": {"light": "#0F2A3D", "dark": "#E8ECF0"},
+      "selectionColor": {"light": "#B87333", "dark": "#D9A46C"},
+      "visualizationColors": [
+        "#0F2A3D",
+        "#B87333",
+        "#3F7F9A",
+        "#8A9BA8",
+        "#D9A46C",
+        "#5C6B73",
+        "#A7C4D0"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}

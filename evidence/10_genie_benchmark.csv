@@ -1,0 +1,196 @@
+id,persona,question,generated_sql,expected_sql,result_match,pass_fail,latency_ms,detail
+b01,executive,What was the fleet physical availability by pit over the whole period?,"SELECT `Pit`, MEASURE(`Physical Availability`) AS `physical_availability`
+FROM `fe_bar_cordillera`.`gold`.`apm_fleet_availability`
+WHERE `Pit` IS NOT NULL
+GROUP BY ALL
+ORDER BY `Pit` ASC","SELECT pit_id, ROUND(SUM(available_hours) / SUM(calendar_hours), 4) AS physical_availability FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY pit_id",True,PASS,13027,ok
+b02,executive,What is the total unplanned downtime cost in USD per pit?,"SELECT `Pit`, MEASURE(`Unplanned Downtime Cost USD`) AS `unplanned_downtime_cost_usd`
+FROM `fe_bar_cordillera`.`gold`.`apm_downtime_cost`
+WHERE `Pit` IS NOT NULL
+GROUP BY ALL
+ORDER BY `Pit` ASC","SELECT pit_id, SUM(unplanned_downtime_cost_usd) AS unplanned_downtime_cost_usd FROM fe_bar_cordillera.gold.downtime_cost_by_site GROUP BY pit_id ORDER BY unplanned_downtime_cost_usd DESC",True,PASS,10803,ok
+b03,planner,Which 5 haul trucks have the highest failure risk today?,"WITH `ranked` AS (
+  SELECT
+    `truck_id`,
+    `pit_id`,
+    `score_date`,
+    `risk_score`,
+    `risk_band`,
+    `likely_failure_mode`,
+    RANK() OVER (ORDER BY `risk_score` DESC, `truck_id` ASC) AS `rank`
+  FROM `fe_bar_cordillera`.`gold`.`failure_risk_scores`
+  WHERE `is_latest` = true
+    AND `risk_score` IS NOT NULL
+    AND `truck_id` IS NOT NULL
+)
+SELECT
+  `rank`,
+  `truck_id`,
+  `pit_id`,
+  `score_date`,
+  `risk_score`,
+  `risk_band`,
+  `likely_failure_mode`
+FROM `ranked`
+WHERE `rank` <= 5
+ORDER BY `rank` ASC, `truck_id` ASC","SELECT truck_id, risk_score FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest ORDER BY risk_score DESC LIMIT 5",True,PASS,15071,ok
+b04,planner,How many trucks are in the high risk band today?,"SELECT COUNT(DISTINCT `truck_id`) AS `high_risk_trucks`
+FROM `fe_bar_cordillera`.`gold`.`failure_risk_scores`
+WHERE `is_latest` = true
+  AND `risk_band` IS NOT NULL
+  AND `truck_id` IS NOT NULL
+  AND `risk_band` ILIKE '%high%'",SELECT COUNT(*) AS high_risk_trucks FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest AND risk_band = 'high',True,PASS,15020,ok
+b05,planner,What is the PM compliance by pit over the whole period?,"SELECT `pit_id`, SUM(`pm_on_time`) AS `pm_on_time`, SUM(`pm_due`) AS `pm_due`, try_divide(SUM(`pm_on_time`),SUM(`pm_due`)) AS `pm_compliance` FROM `fe_bar_cordillera`.`gold`.`pm_compliance_weekly` WHERE `pit_id` IS NOT NULL GROUP BY `pit_id` ORDER BY `pit_id` ASC","SELECT pit_id, ROUND(SUM(pm_on_time) / SUM(pm_due), 4) AS pm_compliance FROM fe_bar_cordillera.gold.pm_compliance_weekly GROUP BY pit_id ORDER BY pit_id",True,PASS,14993,ok
+b06,engineer,What is the MTBF in operating hours by pit?,"SELECT
+  `Pit`,
+  MEASURE(`MTBF Hours`) AS `mtbf_hours`
+FROM `fe_bar_cordillera`.`gold`.`apm_fleet_availability`
+WHERE `Pit` IS NOT NULL
+GROUP BY ALL
+ORDER BY `Pit` ASC","SELECT pit_id, ROUND(SUM(operating_hours) / SUM(major_failures), 1) AS mtbf_hours FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY pit_id",True,PASS,12905,ok
+b07,engineer,Which pit has the highest total major failures?,"WITH `pit_failures` AS (
+  SELECT
+    `Pit`,
+    MEASURE(`Major Failures`) AS `total_major_failures`
+  FROM `fe_bar_cordillera`.`gold`.`apm_fleet_availability`
+  WHERE `Pit` IS NOT NULL
+  GROUP BY ALL
+), `ranked` AS (
+  SELECT
+    `Pit`,
+    `total_major_failures`,
+    RANK() OVER (ORDER BY `total_major_failures` DESC) AS `failure_rank`
+  FROM `pit_failures`
+)
+SELECT
+  `Pit`,
+  `total_major_failures`
+FROM `ranked`
+WHERE `failure_rank` <= 1","SELECT pit_id, SUM(major_failures) AS major_failures FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY major_failures DESC LIMIT 1",True,PASS,15004,ok
+b08,executive,Show total tons delivered to the crushers per month,"SELECT DATE_TRUNC('MONTH', `Date`) AS `month`, MEASURE(`Tons Delivered`) AS `tons_delivered` FROM `fe_bar_cordillera`.`gold`.`apm_fleet_availability` WHERE `Date` IS NOT NULL GROUP BY ALL ORDER BY `month` ASC","SELECT DATE_TRUNC('MONTH', date) AS month, ROUND(SUM(tons_delivered), 0) AS tons_delivered FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY 1 ORDER BY 1",True,PASS,12845,ok
+b09,executive,Which pit had the highest unplanned downtime cost in November 2026?,"WITH `pit_costs` AS (
+  SELECT
+    `Pit`,
+    MEASURE(`Unplanned Downtime Cost USD`) AS `unplanned_downtime_cost_usd`
+  FROM `fe_bar_cordillera`.`gold`.`apm_downtime_cost`
+  WHERE `Month` >= DATE '2026-11-01'
+    AND `Month` < DATE '2026-12-01'
+    AND `Pit` IS NOT NULL
+  GROUP BY ALL
+), `ranked` AS (
+  SELECT
+    `Pit`,
+    `unplanned_downtime_cost_usd`,
+    RANK() OVER (ORDER BY `unplanned_downtime_cost_usd` DESC) AS `rnk`
+  FROM `pit_costs`
+)
+SELECT
+  `Pit`,
+  `unplanned_downtime_cost_usd`
+FROM `ranked`
+WHERE `rnk` = 1","SELECT pit_id, unplanned_downtime_cost_usd FROM fe_bar_cordillera.gold.downtime_cost_by_site WHERE month = DATE'2026-11-01' ORDER BY unplanned_downtime_cost_usd DESC LIMIT 1",True,PASS,17069,ok
+b10,planner,What is the average failure risk score by pit today?,"SELECT `pit_id`, AVG(`risk_score`) AS `avg_risk_score`
+FROM `fe_bar_cordillera`.`gold`.`failure_risk_scores`
+WHERE `is_latest` = true
+  AND `pit_id` IS NOT NULL
+  AND `risk_score` IS NOT NULL
+GROUP BY `pit_id`
+ORDER BY `pit_id`","SELECT pit_id, ROUND(AVG(risk_score), 4) AS avg_risk_score FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest GROUP BY pit_id ORDER BY pit_id",True,PASS,12911,ok
+b11,executive,How many USD could we avoid today if we act on all high-risk alerts?,"SELECT COALESCE(SUM(`usd_avoided_if_actioned`), 0) AS `usd_avoided_if_actioned_total`
+FROM `fe_bar_cordillera`.`gold`.`failure_risk_scores`
+WHERE `is_latest` = true
+  AND `alert` = true",SELECT SUM(usd_avoided_if_actioned) AS usd_avoided FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest AND risk_band = 'high',True,PASS,12906,ok
+b12,engineer,What are the top 3 risk drivers for the truck with the highest risk today?,"WITH `latest_scores` AS (
+  SELECT
+    `truck_id`,
+    `pit_id`,
+    `score_date`,
+    `risk_score`,
+    RANK() OVER (ORDER BY `risk_score` DESC) AS `risk_rank`
+  FROM `fe_bar_cordillera`.`gold`.`failure_risk_scores`
+  WHERE `is_latest` = true
+    AND `truck_id` IS NOT NULL
+    AND `risk_score` IS NOT NULL
+), `top_truck` AS (
+  SELECT
+    `truck_id`,
+    `pit_id`,
+    `score_date`,
+    `risk_score`
+  FROM `latest_scores`
+  WHERE `risk_rank` <= 1
+)
+SELECT
+  t.`truck_id`,
+  t.`pit_id`,
+  t.`score_date`,
+  t.`risk_score`,
+  d.`driver_rank`,
+  d.`feature`,
+  d.`feature_label`,
+  d.`feature_value`,
+  d.`unit`,
+  d.`shap_value`,
+  d.`direction`,
+  d.`explanation`
+FROM `top_truck` t
+JOIN `fe_bar_cordillera`.`gold`.`failure_risk_drivers` d
+  ON t.`truck_id` = d.`truck_id`
+ AND t.`score_date` = d.`score_date`
+WHERE d.`driver_rank` IS NOT NULL
+  AND d.`driver_rank` <= 3
+ORDER BY t.`risk_score` DESC, d.`driver_rank` ASC;","SELECT d.driver_rank, d.feature FROM fe_bar_cordillera.gold.failure_risk_drivers d WHERE d.is_latest AND d.truck_id = (SELECT truck_id FROM fe_bar_cordillera.gold.failure_risk_scores WHERE is_latest ORDER BY risk_score DESC LIMIT 1) ORDER BY d.driver_rank",True,PASS,23346,ok
+b13,planner,How many trucks are currently down for unplanned maintenance?,"SELECT COUNT(DISTINCT `truck_id`) AS `trucks_currently_down_unplanned`
+FROM `fe_bar_cordillera`.`gold`.`truck_health_snapshot`
+WHERE `current_status` IS NOT NULL
+  AND (`current_status` ILIKE '%unplanned%' OR `current_status` ILIKE '%corrective%' OR `current_status` ILIKE '%breakdown%' OR `current_status` ILIKE '%down%')",SELECT COUNT(*) AS trucks_down_unplanned FROM fe_bar_cordillera.gold.truck_health_snapshot WHERE current_status = 'down_unplanned',False,FAIL,14957,"1 expected rows not found, e.g. [4.0]"
+b14,planner,Which trucks have their preventive maintenance overdue by more than 3 days?,"SELECT `truck_id`, `pit_id`, `snapshot_date`, `next_pm_due_ts`, `last_pm_ts`, `hours_since_pm`, `open_work_orders`, `highest_open_priority`, CASE WHEN `pm_overdue_days` IS NOT NULL THEN abs(`pm_overdue_days`) ELSE datediff(`snapshot_date`, to_date(`next_pm_due_ts`)) END AS `pm_overdue_days` FROM `fe_bar_cordillera`.`gold`.`truck_health_snapshot` WHERE `next_pm_due_ts` IS NOT NULL AND to_date(`next_pm_due_ts`) < `snapshot_date` AND ( (`pm_overdue_days` IS NOT NULL AND abs(`pm_overdue_days`) > 3) OR (`pm_overdue_days` IS NULL AND datediff(`snapshot_date`, to_date(`next_pm_due_ts`)) > 3) ) ORDER BY `pm_overdue_days` DESC, `truck_id` ASC","SELECT truck_id, pm_overdue_days FROM fe_bar_cordillera.gold.truck_health_snapshot WHERE pm_overdue_days > 3 ORDER BY pm_overdue_days DESC",True,PASS,33871,ok
+b15,executive,Show the weekly fleet physical availability for the last 8 weeks of data,"WITH `max_dt` AS (
+  SELECT MAX(`Date`) AS `max_date`
+  FROM `fe_bar_cordillera`.`gold`.`apm_fleet_availability`
+), `weekly` AS (
+  SELECT
+    date_trunc('WEEK', `Date`) AS `week`,
+    MEASURE(`Physical Availability`) AS `physical_availability`
+  FROM `fe_bar_cordillera`.`gold`.`apm_fleet_availability`
+  CROSS JOIN `max_dt`
+  WHERE `Date` IS NOT NULL
+    AND `Date` >= date_sub(CAST(date_trunc('WEEK', `max_date`) AS DATE), 49)
+    AND `Date` <= `max_date`
+  GROUP BY ALL
+)
+SELECT `week`, `physical_availability`
+FROM `weekly`
+WHERE `week` IS NOT NULL
+ORDER BY `week` ASC","SELECT DATE_TRUNC('WEEK', date) AS week, ROUND(SUM(available_hours) / SUM(calendar_hours), 4) AS physical_availability FROM fe_bar_cordillera.gold.fleet_availability_daily WHERE date > (SELECT MAX(date) FROM fe_bar_cordillera.gold.fleet_availability_daily) - INTERVAL 56 DAYS GROUP BY 1 ORDER BY 1",False,FAIL,19163,row count 8 vs expected 9
+b16,executive,¿Cuál fue la disponibilidad física por rajo en noviembre 2026?,"SELECT
+  `Pit`,
+  MEASURE(`Physical Availability`) AS `physical_availability`
+FROM `fe_bar_cordillera`.`gold`.`apm_fleet_availability`
+WHERE `Date` >= DATE '2026-11-01'
+  AND `Date` < DATE '2026-12-01'
+  AND `Pit` IS NOT NULL
+GROUP BY ALL
+ORDER BY `Pit` ASC","SELECT pit_id, ROUND(SUM(available_hours) / SUM(calendar_hours), 4) AS disponibilidad FROM fe_bar_cordillera.gold.fleet_availability_daily WHERE date >= DATE'2026-11-01' AND date < DATE'2026-12-01' GROUP BY pit_id ORDER BY pit_id",True,PASS,17043,ok
+b17,engineer,¿Cuántas fallas mayores hubo por mes?,"SELECT `Month`, MEASURE(`Major Failures`) AS `major_failures`
+FROM `fe_bar_cordillera`.`gold`.`apm_downtime_cost`
+WHERE `Month` IS NOT NULL
+GROUP BY ALL
+ORDER BY `Month` ASC","SELECT DATE_TRUNC('MONTH', date) AS month, SUM(major_failures) AS major_failures FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY 1 ORDER BY 1",True,PASS,17109,ok
+b18,executive,What is the utilization of availability by pit?,"SELECT `Pit`, MEASURE(`Utilization of Availability`) AS `utilization_of_availability`
+FROM `fe_bar_cordillera`.`gold`.`apm_fleet_availability`
+WHERE `Pit` IS NOT NULL
+GROUP BY ALL
+ORDER BY `Pit` ASC","SELECT pit_id, ROUND(SUM(operating_hours) / SUM(available_hours), 4) AS utilization FROM fe_bar_cordillera.gold.fleet_availability_daily GROUP BY pit_id ORDER BY pit_id",True,PASS,12965,ok
+b19,planner,Which trucks had 30-day availability below 88%?,"SELECT `truck_id`, `pit_id`, `availability_30d`
+FROM `fe_bar_cordillera`.`gold`.`truck_health_snapshot`
+WHERE `availability_30d` IS NOT NULL
+  AND `truck_id` IS NOT NULL
+  AND `pit_id` IS NOT NULL
+  AND `availability_30d` < 0.88
+ORDER BY `availability_30d` ASC, `truck_id` ASC","SELECT truck_id, availability_30d FROM fe_bar_cordillera.gold.truck_health_snapshot WHERE availability_30d < 0.88 ORDER BY availability_30d",True,PASS,17128,ok
+b20,executive,What is the total maintenance cost (parts plus labour) per pit?,"SELECT `pit_id`, SUM(COALESCE(`parts_cost_usd`, 0) + COALESCE(`labor_cost_usd`, 0)) AS `maintenance_cost_usd`
+FROM `fe_bar_cordillera`.`gold`.`downtime_cost_by_site`
+WHERE `pit_id` IS NOT NULL
+GROUP BY `pit_id`
+ORDER BY `pit_id` ASC","SELECT pit_id, SUM(parts_cost_usd + labor_cost_usd) AS maintenance_cost_usd FROM fe_bar_cordillera.gold.downtime_cost_by_site GROUP BY pit_id ORDER BY maintenance_cost_usd DESC",True,PASS,12959,ok
