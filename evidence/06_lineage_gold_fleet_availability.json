@@ -40,51 +40,51 @@
   ],
   "landing_paths": [
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/25e96a87-d5a9-4c7c-9760-867ddab92903",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.gold.maintenance_knowledge_index"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/f550247d-a168-4d55-8223-3d4fc0579606",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.failure_risk_scores_drift_metrics"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/8d51611e-2df9-4bf4-b1b1-67b9d2acc115",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.telemetry_clean_drift_metrics"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/d173cce1-b256-410b-a4b4-6fd6a56dcd55",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.fleet_availability_daily_drift_metrics"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/d7650636-81c0-41f8-bf91-0bb52c466447",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.telemetry_clean_drift_metrics"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/d9bb68e5-5498-4167-87e6-0c7f79bdf802",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.dq_expectation_results"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/70d7db02-1792-4e3d-9c8c-849c46008595",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.failure_risk_drivers"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/f550247d-a168-4d55-8223-3d4fc0579606",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.failure_risk_scores_profile_metrics"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/d173cce1-b256-410b-a4b4-6fd6a56dcd55",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.fleet_availability_daily_profile_metrics"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/cd77df86-1352-485d-a0e1-64132c25a1a4",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.fleet_availability_daily_drift_metrics"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/d7650636-81c0-41f8-bf91-0bb52c466447",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.telemetry_clean_profile_metrics"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/d0f8a44c-bbc7-47a4-9b1f-09a0015df22c",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.failure_risk_scores_drift_metrics"
     },
     {
@@ -96,11 +96,11 @@
       "target_table_full_name": "fe_bar_cordillera.ml.failure_events_truth"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/9cc7051f-84d6-46b6-815a-a9af9f6461af",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.failure_risk_scores"
     },
     {
-      "source_path": "abfss://<redacted-email>/7405608876622599/fe_bar_cordillera/__unitystorage/catalogs/b2a34622-3381-492f-85d9-fb0d1c5e6b37/tables/9cc7051f-84d6-46b6-815a-a9af9f6461af",
+      "source_path": "<storage-path>",
       "target_table_full_name": "fe_bar_cordillera.ops.failure_risk_scores_profile_metrics"
     }
   ],

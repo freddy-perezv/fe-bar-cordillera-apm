@@ -1,16 +1,22 @@
+import { useEffect, useState } from 'react';
 import { BarChart, useAnalyticsQuery } from '@databricks/appkit-ui/react';
 import { KpiTile, LoadState, PageHeader, Section, Table, str } from '../components/ui';
 import { brand, num, pct } from '../theme';
 
 type Rec = Record<string, unknown>;
-const HOST = 'https://adb-7405608876622599.19.azuredatabricks.net'; // workspace (Catalog Explorer links)
-
-function catalogLink(fq: string) {
+function catalogLink(host: string, fq: string) {
   const [c, s, t] = fq.split('.');
-  return `${HOST}/explore/data/${c}/${s}/${t}?activeTab=lineage`;
+  return `${host}/explore/data/${c}/${s}/${t}?activeTab=lineage`;
 }
 
 export function Governance() {
+  const [host, setHost] = useState('');
+  useEffect(() => {
+    fetch('/api/ops/workspace')
+      .then((r) => r.json() as Promise<{ host?: string }>)
+      .then((j) => setHost(j.host ?? ''))
+      .catch(() => setHost(''));
+  }, []);
   const dq = useAnalyticsQuery('dq_expectations', {});
   const checks = useAnalyticsQuery('data_health_checks', {});
   const psi = useAnalyticsQuery('psi_drift', {});
@@ -82,8 +88,8 @@ export function Governance() {
       <Section title="Unity Catalog lineage (table level)" note="Snapshot of system.access.table_lineage for this catalog. Open a table in Catalog Explorer to see interactive column lineage.">
         <LoadState loading={lin.loading} error={lin.error} empty={!lin.data?.length}>
           <Table caption="Lineage edges" rows={(lin.data ?? []) as Rec[]} rowKey={(r) => `${str(r.source)}>${str(r.target)}`} columns={[
-            { key: 'source', header: 'Source', render: (r) => <a className="underline" style={{ color: brand.copperText }} href={catalogLink(str(r.source))} target="_blank" rel="noreferrer">{str(r.source).replace('fe_bar_cordillera.', '')}</a> },
-            { key: 'target', header: 'Target', render: (r) => <a className="underline" style={{ color: brand.copperText }} href={catalogLink(str(r.target))} target="_blank" rel="noreferrer">{str(r.target).replace('fe_bar_cordillera.', '')}</a> },
+            { key: 'source', header: 'Source', render: (r) => <a className="underline" style={{ color: brand.copperText }} href={catalogLink(host, str(r.source))} target="_blank" rel="noreferrer">{str(r.source).replace('fe_bar_cordillera.', '')}</a> },
+            { key: 'target', header: 'Target', render: (r) => <a className="underline" style={{ color: brand.copperText }} href={catalogLink(host, str(r.target))} target="_blank" rel="noreferrer">{str(r.target).replace('fe_bar_cordillera.', '')}</a> },
             { key: 'entity_type', header: 'Produced by' },
           ]} />
         </LoadState>

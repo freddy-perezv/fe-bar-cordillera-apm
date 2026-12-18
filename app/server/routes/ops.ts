@@ -63,6 +63,13 @@ function fail(res: { status: (n: number) => { json: (b: unknown) => void } }, er
 
 export function registerOpsRoutes(app: Application, lakebase: LakebaseApi) {
   // Prescriptive work queue: latest risk per truck + current status + latest planner decision
+  // Workspace URL for Catalog Explorer deep links (read from the App runtime, never hard-coded).
+  app.get('/api/ops/workspace', (_req, res) => {
+    const raw = process.env.DATABRICKS_HOST ?? '';
+    const host = raw ? (raw.startsWith('http') ? raw : `https://${raw}`).replace(/\/$/, '') : '';
+    res.json({ host });
+  });
+
   app.get('/api/ops/queue', async (req, res) => {
     try {
       const pit = typeof req.query.pit === 'string' && req.query.pit !== 'ALL' ? req.query.pit : null;
